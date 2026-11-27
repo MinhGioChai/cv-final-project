@@ -1,0 +1,80 @@
+{
+  "schema_version": "main_team_release_v2",
+  "status": "approved_source_pin_for_Qwen_EN_local_execution",
+  "implementation_commit_sha": "a490d38c7618719df0786605e2dac3d4be17bb45",
+  "protocol_hash": "37227b8862f04b3ec050e47472de679bf38ec7a6751c61edc81ed08c0e01d546",
+  "protocol_config": "configs/baseline_v3_team_final_v2.yaml",
+  "config_sha256": "e38869a07809f3f5b9ca331d169b0f51e00feecbb608452c2c61cd0aea3d4ddd",
+  "freeze_receipt": "data/freezes/main_team_v2.json",
+  "freeze_receipt_sha256": "ff15dfa9d2f3901e93920122ae4164e0b9fcb6fc6da65c6d56caf322688f3400",
+  "authorization": "data/freezes/main_team_v2_authorization.json",
+  "authorization_sha256": "2b9b2f3584726b42ec30994d78150fae45c7628bf6beee3afa10a2e99bfa016e",
+  "implementation_sha256": {
+    "baseline_contract.py": "7ba28eeed4fe57987153ed2d261caa2c0972e0005ae02d35c05257e6971a85fd",
+    "baseline_runtime.py": "95a3f5ca55f7c358fd9c2102e53385c973091361fb9c4d45860ef4b2d44b6322",
+    "parse.py": "5423ae0dd0846746d5e55c43cbe26178838763510fdfcf2bb31dd39d7c4212fb",
+    "pilot_runtime.py": "2dab35bf0f8dc01249f035b7dc28812fb441f12e9eef164e9b3896d5c14377c5",
+    "gemma_diagnostic.py": "3fa5ce9fe0d052be253805c668343d84a09b0633d7c4c4c389bded282b236bb8",
+    "main_review_v2.py": "2e93fa1cf5f424d4cedc4cdd35feb86345c472c5a01dd3783b282bbe4818b4ea",
+    "main_review.py": "b62eefaf957517cc73eca753c937b26b0e9b7cf9b4b4029cef6a78339a855897",
+    "translate.py": "548ce84627784641db91b98fc75548d009c033690c4fd18791452a2626d56d37",
+    "qa.py": "b250a8e67194f5b536c40cbd022fa3856004064b930ccf0d01c79d5ab902b344",
+    "schemas.py": "ae647aee7f7b2c4a4142ba99b3c3ff92915ee72b5cdcba290355d53f3d7f7c06",
+    "io_utils.py": "a44a236fed19d90f4c000419c32ac702d7d5a295cbb21c2951aadeeac077f624",
+    "reviews.py": "6e6c3ae6966983c5c1a94eee5062cbbb6b58a0d974ac4652f34dee5bc172e57a",
+    "environment.py": "b5cd1094a421b84a64be774b5579e529551f0b2dbb4e0c21acd0e43aff18ca4b",
+    "pilot_launcher.py": "6d5c38f636c165a57ef9b6b1b004bb6fc569d65e236fdd8074b5222bc5e752e3",
+    "image_ab.py": "e7fceb0c78814e9dbda00ac6c42bcaeeaf159a3dba503476b38bfee1cc274ed4",
+    "pet_review.py": "9c3a4aeb6ee9f165e5650026d7a212b7deb81082df1a480834dc07f566adadb0",
+    "tallyqa_revisions.py": "6ff9fe2acbac2d9b43954263f23ef76f0c4fb33000aae9f86b930b76be1bfb94",
+    "adjudication_import.py": "af331407e2930451af02906f20554664334317c816fa2eb85c77d8f90b317bf9",
+    "review_adjudication.py": "e5b2ec0c1723eac0688048cc9d590d0b78f6f5738499aeed82fc38060ed929b9"
+  },
+  "entrypoint_sha256": "6a484829ec0d744570cc4cf65d97cfe1da88169899f705cb20d2b5bae765b8f6",
+  "full_grid_sha256": "a44d90330f5e080f30f0a3d3471e0beda4c488408c8ac56764f4e8f39a4aa465",
+  "expected_full_grid": 4000,
+  "expected_Qwen_EN_cells": 1000,
+  "approved_scope": {
+    "model": "qwen",
+    "language": "en",
+    "platform": "local",
+    "precision": "nf4_fp16",
+    "smoke_cells": 8,
+    "main_cells": 1000,
+    "main_only_if_smoke_passes": true,
+    "total_new_generation_calls_if_no_errors_or_retries": 1008,
+    "languages_not_authorized": [
+      "vi"
+    ],
+    "gemma_execution_authorized": false,
+    "full_4000_execution_authorized": false,
+    "automatic_retry_authorized": false
+  },
+  "smoke": {
+    "scope": "bounded_main_gpu_smoke_after_QA_and_freeze",
+    "per_task": 2,
+    "sample_ids": [
+      "oxford_pet_00a458d0562ffc35",
+      "oxford_pet_03268fc0f42caf83",
+      "repope_0072d332dabd5afc",
+      "repope_0102108f1178bb79",
+      "tallyqa_024dd0a70f7aa3eb",
+      "tallyqa_0469e2937d23aafd",
+      "vsr_03826887ef250eea",
+      "vsr_04e2b3b96a226ac6"
+    ],
+    "tasks": {
+      "object_existence": 2,
+      "spatial": 2,
+      "counting": 2,
+      "fine_grained": 2
+    },
+    "expected_cells_per_model": 8,
+    "expected_cells_both_models": 16,
+    "languages": [
+      "en"
+    ]
+  },
+  "other_member_PRs_or_cloud_execution_claimed_done": false,
+  "execution_workspace_must_match_pinned_source_and_be_clean": true
+}

@@ -1,0 +1,28 @@
+{
+  "recorded_at_utc": "2026-11-27T15:00:41.242062+00:00",
+  "time_basis": "recorded on receipt of explicit approval, not backdated",
+  "approved_by": "project_user_conversation",
+  "user_reply_verbatim": "oke, triển khai giúp mình",
+  "question_context": "Bạn xác nhận chốt v2, hoàn tất pin mã, chạy 8 lượt smoke EN; nếu đạt thì chạy đủ 1.000 lượt Qwen EN nhé?",
+  "prior_platform_choice_verbatim": "RTX 3060 trên máy này (đề xuất)",
+  "reviewed_candidate": "configs/baseline_v3_team_candidate_v2.yaml",
+  "reviewed_candidate_sha256": "41b417fefd405e5ab877cf69a6540ca73e54b6aa08118e97f76a593ae1f50483",
+  "reviewed_candidate_protocol_hash": "0a90d3701044ac44513be5eaa81e9d58fa116778538f629632a0fe1d9ecbd21a",
+  "implementation_commit_sha": "a490d38c7618719df0786605e2dac3d4be17bb45",
+  "execution_scope": {
+    "model": "qwen",
+    "language": "en",
+    "platform": "local",
+    "precision": "nf4_fp16",
+    "smoke_cells": 8,
+    "main_cells": 1000,
+    "main_only_if_smoke_passes": true,
+    "total_new_generation_calls_if_no_errors_or_retries": 1008,
+    "languages_not_authorized": [
+      "vi"
+    ],
+    "gemma_execution_authorized": false,
+    "full_4000_execution_authorized": false,
+    "automatic_retry_authorized": false
+  }
+}
