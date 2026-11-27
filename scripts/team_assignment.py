@@ -1,4 +1,4 @@
-"""Plan one assigned shard; execution remains with TV1's future shared runner."""
+"""Plan one assigned shard; execution uses the shared runner after release/freeze approval."""
 import argparse
 import json
 from pathlib import Path

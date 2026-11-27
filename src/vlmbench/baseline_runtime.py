@@ -13,7 +13,7 @@ from typing import Literal, Self
 from PIL import Image
 from pydantic import Field, StrictInt, model_validator
 
-from .baseline_contract import Hex40, Hex64, StrictModel, build_plan, inside, smoke_selection
+from .baseline_contract import Hex40, Hex64, StrictModel, build_plan, inside, select_cells, smoke_selection
 from .environment import inspect_environment
 from .gemma_diagnostic import GemmaTraceAdapter
 from .io_utils import atomic_bytes, sha256_file, write_json
@@ -204,7 +204,8 @@ def prepare_main_image(path, preprocess):
 
 def run_main(plan, *, alias, run_id, platform_name, output, execute=False, resume=False,
              retry_failed=False, offline=True, max_cells=None, adapter_factory=None,
-             synthetic_test_only=False, environment_provider=inspect_environment, smoke_per_task=None):
+             synthetic_test_only=False, environment_provider=inspect_environment, smoke_per_task=None,
+             language='both'):
     if alias not in plan.config.models or platform_name not in {'local', 'colab', 'kaggle'}:
         raise ValueError('Choose qwen/gemma and local/colab/kaggle')
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', run_id):
@@ -214,20 +215,21 @@ def run_main(plan, *, alias, run_id, platform_name, output, execute=False, resum
         raise ValueError('New baseline output must be JSONL under results/main')
     if max_cells is not None and (type(max_cells) is not int or max_cells < 1):
         raise ValueError('max_cells must be a positive explicit execution bound')
-    bounded = smoke_selection(plan, smoke_per_task) if smoke_per_task is not None else None
+    bounded = smoke_selection(plan, smoke_per_task, language) if smoke_per_task is not None else None
     if bounded and max_cells is not None:
         raise ValueError('Do not truncate the four-task smoke with max_cells')
-    cells = [c for c in plan.cells if c.model == alias]
+    cells = select_cells(plan, model=alias, language=language)
     if not execute:
         return {**plan.summary(), **({'bounded_smoke': bounded} if bounded else {}), 'dry_run': True, 'model': alias,
-                'expected_inferences': len(cells), 'sample_ids': [r.sample_id for r in plan.rows]}
+                'expected_inferences': len(cells), 'language': language,
+                'sample_ids': [r.sample_id for r in plan.rows]}
     # Rebuild from source before heavy imports: never trust a mutated/stale plan object.
     fresh = build_plan(plan.root, plan.config_path)
     if fresh.protocol_hash != plan.protocol_hash:
         raise ValueError('Plan is stale; input/config/code changed since preflight')
     plan = fresh
-    bounded = smoke_selection(plan, smoke_per_task) if smoke_per_task is not None else None
-    cells = [c for c in plan.cells if c.model == alias]
+    bounded = smoke_selection(plan, smoke_per_task, language) if smoke_per_task is not None else None
+    cells = select_cells(plan, model=alias, language=language)
     if plan.issues:
         raise ValueError('Main execution blocked: ' + ', '.join(sorted({i['code'] for i in plan.issues})))
     if adapter_factory is not None and not synthetic_test_only:
@@ -243,6 +245,9 @@ def run_main(plan, *, alias, run_id, platform_name, output, execute=False, resum
         'environment': {k: environment[k] for k in ('python', 'os', 'packages', 'gpus')}}
     if bounded:
         identity['bounded_smoke'] = bounded
+    if language != 'both':
+        identity['language_selection'] = {'languages': [language], 'expected_inferences': len(cells),
+                                        'cell_ids_sha256': canonical_hash([c.cell_id for c in cells])}
     run_hash = canonical_hash(identity)
     expected = {}
     by_id = {r.sample_id: r for r in plan.rows}
@@ -382,7 +387,8 @@ def run_main(plan, *, alias, run_id, platform_name, output, execute=False, resum
     latest = [by_key[c.cell_id][-1] for c in cells if by_key[c.cell_id]]
     counts = Counter('failed' if r['run_status'] == 'failed' else r['parse_status'] for r in latest)
     summary = {'schema_version': 'baseline_summary_v1', 'scope': scope, 'dry_run': False,
-        'model': alias, 'run_id': run_id, 'protocol_hash': plan.protocol_hash, 'run_config_hash': run_hash,
+        'model': alias, 'language': language, 'run_id': run_id,
+        'protocol_hash': plan.protocol_hash, 'run_config_hash': run_hash,
         'model_revision': spec.revision, 'selected_rows': len(plan.rows), 'expected_inferences': len(cells),
         'sample_ids': [r.sample_id for r in plan.rows], 'valid': counts['valid'], 'invalid': counts['invalid'],
         'failed': counts['failed'], 'missing': len(cells) - len(latest), 'generation_calls_this_invocation': calls,

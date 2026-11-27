@@ -204,20 +204,44 @@ class BaselinePlan:
             'model_inferences': 0, 'new_human_approvals': 0}
 
 
-def smoke_selection(plan, per_task):
+def select_cells(plan, *, model=None, language='both'):
+    """Select an execution shard without modifying the paired protocol or cell IDs."""
+    if language not in ('en', 'vi', 'both'):
+        raise ValueError('language must be en, vi or both')
+    if model is not None and model not in plan.config.models:
+        raise ValueError('Unknown model alias')
+    languages = plan.config.languages if language == 'both' else [language]
+    models = list(plan.config.models) if model is None else [model]
+    cells = [c for c in plan.cells if c.model in models and c.language in languages]
+    expected = {(r.sample_id, alias, lang) for r in plan.rows for alias in models for lang in languages}
+    actual = {(c.sample_id, c.model, c.language) for c in cells}
+    if (actual != expected or len(cells) != len(expected)
+            or len({c.cell_id for c in cells}) != len(cells)):
+        raise ValueError('Execution selection is not a complete unique model-language grid')
+    return cells
+
+
+def smoke_selection(plan, per_task, language='both'):
     """Stable bounded four-task engineering selection; never changes the full grid or gates."""
     if type(per_task) is not int or per_task not in (1, 2):
         raise ValueError('smoke_per_task must be 1 or 2')
+    if language not in ('en', 'vi', 'both'):
+        raise ValueError('language must be en, vi or both')
+    languages = plan.config.languages if language == 'both' else [language]
     selected = []
     for task in TASKS.values():
         rows = sorted((r for r in plan.rows if r.task == task), key=lambda r: r.sample_id)
         if len(rows) < per_task:
             raise ValueError('Not enough rows for smoke task: ' + task)
         selected.extend(rows[:per_task])
-    return {'scope': 'bounded_main_gpu_smoke_after_QA_and_freeze', 'per_task': per_task,
+    result = {'scope': 'bounded_main_gpu_smoke_after_QA_and_freeze', 'per_task': per_task,
         'sample_ids': sorted(r.sample_id for r in selected),
         'tasks': dict(Counter(r.task for r in selected)),
-        'expected_cells_per_model': len(selected) * 2, 'expected_cells_both_models': len(selected) * 4}
+        'expected_cells_per_model': len(selected) * len(languages),
+        'expected_cells_both_models': len(selected) * len(languages) * len(plan.config.models)}
+    if language != 'both':
+        result['languages'] = languages
+    return result
 
 
 def build_plan(root, config_path):

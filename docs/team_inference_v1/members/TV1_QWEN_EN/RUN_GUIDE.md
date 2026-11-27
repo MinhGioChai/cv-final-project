@@ -129,8 +129,9 @@ hoặc bỏ gate để tiếp tục. Historical v1 và Qwen smoke cũ phải đ�
 
 ## 10. Chạy GPU smoke sau khi đủ gates
 
-**Các lệnh dưới đây là mục tiêu sau TV1 PR**, chưa được runner hiện tại hỗ trợ
-vì chưa có --language hoặc team v2 config. Không chạy trước integration/freeze.
+**Nhánh TV1 đã có `--language`**, nhưng các lệnh dưới đây vẫn cần integration,
+common release và config final v2 được phê duyệt. Candidate hiện tại chưa freeze;
+không chạy trước khi các gates đạt. Xem `docs/research/MAIN_SHARDING_V2.md` từ repo root.
 
 ```bash
 python scripts/run_main.py run --config configs/baseline_v3_team_final_v2.yaml --model qwen --language en --platform colab --run-id tv1_smoke_v2 --smoke-per-task 2 --execute
