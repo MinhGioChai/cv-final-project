@@ -38,6 +38,19 @@ def test_pet_source_policy_cannot_be_used_to_approve_other_tasks(project):
     assert counts['TWO_REVIEWER_PROOF_REQUIRED'] == 1
 
 
+@pytest.mark.parametrize('registry',[None,'missing_registry.json'])
+def test_adjudication_metadata_or_setting_cannot_bypass_a_bound_registry(project,registry):
+    root,path,config=project
+    rows=read_manifest(root/'main.csv')
+    rows[0].metadata['adjudication_import']={'synthetic_test_only':True}
+    rows[0].qa_status=rows[0].translation_status='approved'
+    write_manifest(root/'main.csv',rows)
+    if registry:
+        config['adjudications']=registry
+        path.write_text(yaml.safe_dump(config),encoding='utf-8')
+    with pytest.raises((ValueError,OSError)):build_plan(root,path)
+
+
 @pytest.fixture
 def project(tmp_path, row_factory):
     config = yaml.safe_load((REPO / 'configs/baseline_v3_draft.yaml').read_text(encoding='utf-8'))

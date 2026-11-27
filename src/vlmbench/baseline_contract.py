@@ -18,6 +18,7 @@ from .reviews import canonical_hash, row_hash
 from .schemas import ManifestRow
 from .translate import require_review_identity
 from .pet_review import PET_LABELS, POLICY as PET_REVIEW_POLICY, validate_imported as validate_pet_import
+from .tallyqa_revisions import verify_integration as verify_tally_revisions
 
 Hex40 = Annotated[str, Field(pattern=r'^[0-9a-f]{40}$')]
 Hex64 = Annotated[str, Field(pattern=r'^[0-9a-f]{64}$')]
@@ -83,6 +84,8 @@ class BaselineConfig(StrictModel):
     models: dict[str, ModelSpec]
     generation: Generation = Field(default_factory=Generation)
     preprocess: Preprocess = Field(default_factory=Preprocess)
+    annotation_revisions: str | None = None
+    adjudications: str | None = None
 
     @model_validator(mode='after')
     def scope(self) -> Self:
@@ -232,11 +235,24 @@ def build_plan(root, config_path):
     source = {r.sample_id: r for r in candidates}
     if len(source) != len(candidates) or set(source) != {r.sample_id for r in rows}:
         raise ValueError('Main IDs must equal the complete pinned source selection')
+    revision_originals,revision_valid,revision_inputs={},set(),[]
+    has_revisions=any(r.metadata.get('annotation_origin')=='custom_reannotated' for r in rows)
+    if config.annotation_revisions:
+        revision_originals,revision_valid,revision_inputs=verify_tally_revisions(root,rows,config.annotation_revisions)
+    elif has_revisions:
+        raise ValueError('Custom annotations require an explicit pinned revision registry')
+    adjudicated_originals,adjudicated_valid,adjudicated_inputs={},set(),[]
+    if config.adjudications:
+        from .adjudication_import import verify_imported
+        adjudicated_originals,adjudicated_valid,adjudicated_inputs=verify_imported(root,rows,config.adjudications)
+    elif any('adjudication_import' in r.metadata for r in rows):
+        raise ValueError('Adjudications require an explicit source-bound registry')
     identities, digests = {}, {}
     for row in rows:
         original = source[row.sample_id]
+        source_row=adjudicated_originals.get(row.sample_id,revision_originals.get(row.sample_id,row))
         for field in ['source_dataset', 'source_split', 'source_row_id', 'image_id', 'task', 'category', 'question_en', 'ground_truth']:
-            if type(getattr(row, field)) is not type(getattr(original, field)) or getattr(row, field) != getattr(original, field):
+            if type(getattr(source_row, field)) is not type(getattr(original, field)) or getattr(source_row, field) != getattr(original, field):
                 raise ValueError('Protected source field changed: ' + field)
         if any(row.metadata.get(k) != getattr(original, k) for k in ['source_revision', 'source_record_sha256', 'image_namespace']):
             raise ValueError('Source provenance changed')
@@ -265,7 +281,7 @@ def build_plan(root, config_path):
     for row in rows:
         if (row.metadata['image_namespace'], row.image_id) in excluded_ids or row.image_sha256 in excluded_hashes:
             issues.append({'sample_id': row.sample_id, 'code': 'PILOT_REGISTRY_OVERLAP'})
-        if row.qa_status == row.translation_status == 'approved' and row.sample_id not in pet_valid and not review_proof(row):
+        if row.qa_status == row.translation_status == 'approved' and row.sample_id not in (pet_valid | revision_valid | adjudicated_valid) and not review_proof(row):
             issues.append({'sample_id': row.sample_id, 'code': 'TWO_REVIEWER_PROOF_REQUIRED'})
     prompts_path = inside(root, config.prompts)
     prompts = PromptSet.model_validate(yaml.safe_load(prompts_path.read_text(encoding='utf-8')))
@@ -278,12 +294,15 @@ def build_plan(root, config_path):
                                 prompt_variant='baseline', image_variant='original')
                 cells.append(Cell(**identity, cell_id=canonical_hash(identity), prompt_text=prompt,
                     prompt_hash=hashlib.sha256(prompt.encode('utf-8')).hexdigest(), source_row_sha256=row_hash(row)))
-    inputs = list(dict.fromkeys(paths + [config_path, source_path, pilot_path, exclusions_path, prompts_path] + pet_inputs))
+    inputs = list(dict.fromkeys(paths + [config_path, source_path, pilot_path, exclusions_path, prompts_path] + pet_inputs + revision_inputs + adjudicated_inputs))
     source_files = [Path(__file__).with_name(name + '.py') for name in (
         'baseline_contract', 'baseline_runtime', 'parse', 'pilot_runtime', 'gemma_diagnostic',
         'main_review_v2', 'main_review', 'translate', 'qa', 'schemas', 'io_utils', 'reviews',
-        'environment', 'pilot_launcher', 'image_ab', 'pet_review')]
-    protocol = {'schema_version': 'baseline_protocol_v1', 'settings': config.model_dump(),
+        'environment', 'pilot_launcher', 'image_ab', 'pet_review', 'tallyqa_revisions', 'adjudication_import', 'review_adjudication')]
+    settings=config.model_dump()
+    if config.annotation_revisions is None:settings.pop('annotation_revisions')
+    if config.adjudications is None:settings.pop('adjudications')
+    protocol = {'schema_version': 'baseline_protocol_v1', 'settings': settings,
         'prompt_version': prompts.prompt_version, 'inputs_sha256': {p.relative_to(root).as_posix(): sha256_file(p) for p in inputs},
         'implementation_sha256': {p.name: sha256_file(p) for p in source_files},
         'grid_sha256': canonical_hash([c.model_dump() for c in cells]),
