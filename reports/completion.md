@@ -1,78 +1,102 @@
 # Completion — trạng thái và context hiện tại
 
-**v47 · 27/11/2026 (Asia/Saigon).** Đọc [hướng dẫn nhóm](../HUONG_DAN_NHOM.md),
-[Handoff V3](../docs/handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md),
-[protocol](../docs/research/RESEARCH_PROTOCOL_V3.md),
-[implementation plan](../docs/research/IMPLEMENTATION_PLAN_V3.md) và
-[stage mới nhất v25](stage1/v25/completion.md) trước khi làm tiếp.
-Giữ nguyên lịch sử v1–v21 trong completion_history.md và nhật ký v22–v46 bên dưới.
-
-## Phạm vi và dữ liệu đã chốt
-
-- Zero-shot paired EN–VI, Qwen2.5-VL-3B và Gemma 3 4B; RQ1/RQ2 là P0.
-  Không training hoặc tự mở RQ3/RQ4. Hạn thuyết trình 03/12/2026.
-- Main: 1.000 mẫu / 783 ảnh / 4.000 cells; 600 RePOPE, 120 VSR,
-  120 TallyQA, 160 Pet. Giữ pilot exclusions, source hashes và review history.
-- Option B: JPEG gốc → RGB giữ kích thước → pinned processor; không thumbnail 512.
-- Pet dùng ngoại lệ đã được người dùng chấp thuận: duyệt dịch/chất lượng ảnh,
-  giống kế thừa official source labels/mapping; không bịa reviewer B hoặc nhận diện giống.
-- TallyQA: 112 QA nguyên bản + 5 câu hỏi nguồn có nhãn sửa + 3 QA viết lại,
-  category 61 simple / 59 complex. Ba QA mới có hai proof thật; donut dùng “phủ socola”.
-  Sensitivity 117 loại ba QA viết lại, vẫn giữ năm nhãn sửa; chưa có main results.
-- RePOPE 294 yes / 306 no sau adjudication; không ép cân bằng hoặc đổi ground truth.
-  A và B khác ID duyệt cả dịch và ảnh/nhãn, trừ ngoại lệ Pet; giữ raw JSON nguyên bytes.
+**v63 · 30/11/2026 (Asia/Saigon).** Latest: [public release30/11](releases/2026-11-30/README.md); [Word synthesis v35](stage1/v35/completion.md); [report assets v34](stage1/v34/completion.md).
+Specification: [Handoff V3](../docs/handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md),
+[Protocol V3](../docs/research/RESEARCH_PROTOCOL_V3.md),
+[Implementation Plan V3](../docs/research/IMPLEMENTATION_PLAN_V3.md).
+History v1–v21 ở `completion_history.md`; mọi byte nhật ký v22–v62 giữ bên dưới.
 
 ## Trạng thái đã kiểm chứng
 
-| Hạng mục | Trạng thái |
-|---|---|
-| Engineering pilot | Hai model đã chạy thật; Gemma pilot đã hoàn tất, không nhắc lại như pending |
-| Pilot QA | 30/30 approved, không làm lại |
-| Image diagnostic | RePOPE-only 30 ảnh / 240 measured GPU cells, không phải validation bốn task hoặc M3 |
-| Main QA / M1 | **DONE**, 1.000/1.000 đạt; [adjudication v22](stage1/v22/completion.md) |
-| Local freeze / M2 | **DONE v1**, protocol hash `74353c78c3bbed176b75fd1bae6792bc8cf7c8eebaac4383829ac4cdc0cc9d69` |
-| Main smoke / M3 | **PARTIAL_QWEN_ONLY**: 16/16 valid, 0 invalid/failed/OOM/missing trên RTX 3060 Laptop 6 GB; [v23](stage1/v23/completion.md) |
-| Team handoff | **Phase A**: bốn configs, bốn hướng dẫn cá nhân, Git/PR ownership, hai notebook starter, một master private và bốn ZIP nhỏ tham chiếu chung |
-| Software checks | Đợt publish: **527 passed / 41,46s** trên đúng public tree, tách WIP; đợt v24 full local có 567 passed. Không suy ra GPU/cloud passed |
-| Sharding / cloud main | **Chưa triển khai/kiểm chứng đầy đủ**: core chưa có `--language`; PR của TV1–TV4 còn chờ |
-| Full main / metrics | **NOT RUN**; chưa được phép tự chạy 4.000 cells, Gemma main smoke hoặc các shard |
+- M1 DONE: 1.000 mẫu /783 ảnh, bản dịch/GT/proofs đã chốt. Manifest final
+  `data/main/adjudicated_confirmed_v1/main_reviewed.csv`, SHA
+  `15a4e887599a43c22e5417a45fca0fd214b7af5c466c06f77d5e3cd9dd8a8400`.
+- M2 DONE: receipts/configs v1/v2 giữ nguyên. Qwen protocol v2
+  `37227b8862f04b3ec050e47472de679bf38ec7a6751c61edc81ed08c0e01d546`.
+  Gemma A giữ protocol v1 `74353c78c3bbed176b75fd1bae6792bc8cf7c8eebaac4383829ac4cdc0cc9d69`;
+  compatibility audit ở [v29](stage1/v29/gemma_received_audit.md), không viết lại raw identities.
+- M3 không tự đánh pass hồi tố: Gemma baseline smoke13/16 valid, dù main
+  outputs đã đầy đủ. Giữ lịch sử và caveat; không giấu invalid hoặc tạo waiver.
+- Pilot cả hai model đã hoàn tất; không còn Gemma setup/pilot pending.
+- Preprocessing Option B giữ RGB ảnh gốc → pinned processor; không thumbnail512.
+  Đây là policy khác với chữ B trong prompt diagnostic bên dưới.
 
-Frozen config `configs/baseline_v3_final_v1.yaml`, receipt
-`data/freezes/main_v3_final_v1.json`, manifest
-`data/main/adjudicated_confirmed_v1/main_reviewed.csv` giữ nguyên.
-Qwen raw `results/main/local/qwen_main_smoke_16_v1/qwen.jsonl` giữ SHA
-`77f7295298cf6e63c55e28a5eb7fd35fa8b4c90d3f1f07dfbfac9649f4553f32`.
-Authorization cũ chỉ 16 Qwen cells; không tự chạy lại hoặc suy rộng thành quyền full run.
+## Inference đã xong — không chạy lại khi resume
 
-## Bàn giao nhóm và việc tiếp theo
+8.000 experimental cells: A4.000 primary +B4.000 post-hoc, loại extra smoke/
+Gemma baseline_replication. 7.854valid/146invalid,0failed/missing. A3.854valid/
+146invalid, B4.000valid. Qwen A VI7invalid đều TallyQA sốâm; Gemma A139invalid
+(EN22/VI117). Không clamp hoặc trích số trong câu để chấm lại primary.
 
-Mở [START_HERE cho nhóm](../docs/team_inference_v1/START_HERE.md) và
-[file ownership](../docs/team_inference_v1/FILE_OWNERSHIP.md).
-TV1 phát triển language sharding; TV2 hoàn thiện Kaggle/data loading;
-TV3 hoàn thiện Colab/Gemma GPU compatibility; TV4 export/collection/recovery;
-TV5 publish common base, review/integrate và tổng hợp nghiên cứu.
-Không gán role cho tên thật, giả tác giả hoặc làm commit hình thức.
+Evidence: [Qwen EN v28](stage1/v28/completion.md), [Gemma A v29](stage1/v29/gemma_received_audit.md),
+[Gemma B v30](stage1/v30/completion.md), [Qwen VI v31](stage1/v31/completion.md),
+[Qwen B v32](stage1/v32/completion.md). A8tokens; B strongerinstructions+32tokens,
+posthoc không thay baseline, không tách causal prompt/budget. Qwen NF4/FP16,
+Gemma NF4/BF16/modelpins/processor/GT cố định trong model.
 
-**Bước cụ thể tiếp theo:** hạ tầng/hướng dẫn Phase A đã publish; TV5 còn review/tích hợp common base đầy đủ với các QA/freeze WIP giữ local. Sau đó mỗi người clone,
-tạo branch và tự triển khai/kiểm chứng phần được giao, tự commit/push/PR.
-Sau merge/tests, chốt cùng 40-hex commit/release, đánh giá fingerprint và phê duyệt
-implementation/protocol v2 rồi mới thực hiện cloud smoke và shard inference được phép.
-Không sửa frozen v1 để bỏ qua gates; thay runtime cần version/approval mới.
+Runtime frozen clean clone `exports/qwen_en_runtime_v2`, commit
+`01ccfed75bf71764c6ddd0f727c5f145fdd4946c`. Source/receipt commits được đưa vào đợt công bố30/11; xem release receipt để kiểm trạng thái remote; root có WIP nhiều phiên, không reset/stage tất cả. Private master
+`exports/VLM_ENVI_Main_Inference_Team_v1.zip` chứa source cũ: không chép đè
+source trong pinned clone. Các ZIP/raw/images vẫn private/ignored.
 
-Master `exports/VLM_ENVI_Main_Inference_Team_v1.zip` có một source snapshot
-và 783 JPEG + hai pinned source inputs. Bốn member ZIP không nhân bản core/data,
-chỉ trỏ cùng master SHA. Master là private; bốn ZIP cá nhân chỉ có guides/config đã được người dùng cho phép publish tại `hướng dẫn thực nghiệm/`.
-Snapshot có WIP và không có `.git`, chưa phải pinned release cho Phase B.
-SHA/build/restore receipts nằm ở [stage v24](stage1/v24/completion.md).
+## Công bố code phân tích và tài liệu public
 
-Chưa kiểm chứng Colab/Kaggle allocation, packages/Secrets/HF access từng account,
-native BF16/VRAM thực tế hoặc student PRs. Gemma không tự fallback FP16;
-TV4 cần môi trường BF16 được xác nhận nếu Kaggle không phù hợp.
-Khác GPU/platform giữa EN và VI cần ghi provenance và thảo luận confound.
-Feedback giảng viên về literature/novelty, Yes Rate, parser/failure analysis và
-paired transitions vẫn phải hoàn thiện cùng kết quả main; không claim đã trả lời RQ.
+Theo lựa chọn của người dùng, chuẩn bị code diagnostic/analysis/CI, public
+aggregate tables/figures và Word public27trang. Giữ nguyên ba source-pin commits
+ffaf6d9/a490d38/01ccfed; không đổi hash runtime lịch sử. Worktree release riêng,
+không gom WIP root.632tests CPU passed, tái tạo5figures từ32aggregate rows/24CIs
+khôngGPU/khôngbootstrap mới. Word public bỏ4datasetphotos và per-sample raw
+case sections, chỉ còn1CIplot; privateWord giữSHA nguyên. Xem
+[release guide](../docs/research/PUBLIC_ANALYSIS_RELEASE_V1.md) và
+[verification trước push](releases/2026-11-30/verification.json).
+Push theo các nhóm commit riêng; trạng thái remote được ghi sau khi xác minh.
+Không thêm RQ3/RQ4/inference hoặc tự thay M3. Bản đầy đủ vẫn trongexports.
 
-Đã push hai commit hạ tầng/hướng dẫn: `5b7da87` và `2f6cac4`; báo cáo/context ghi trong commit tiếp theo. Không chạy inference mới. Mở [hướng dẫn thực nghiệm](../hướng%20dẫn%20thực%20nghiệm/README.md) để tải bốn gói cá nhân. WIP adjudication/freeze, master/ảnh/weights vẫn giữ local.
+## Word tổng hợp toàn bộ nghiên cứu
+
+Đã tạo `exports/Tong_hop_nghien_cuu_VLM_EN_VI_v1.docx`, 27 trang, 24 bảng,
+1 biểu đồ và 4 ảnh case. Nội dung: tiến trình09–30/11, RQ/scope, sampling và
+QA/adjudication/Pet exception, 13corrected labels/3customQA, image diagnostic,
+modelpins/NF4/dtypes, baselineA8tokens và posthocB32tokens, strictparser/metrics,
+8.000cells, paired/CI/sensitivity117, failurecases, gates/reproducibility,
+limitations, hướngviếtreport,16exactprompts và20nhómnguồn. [Evidencev35](stage1/v35/completion.md).
+Đã kiểm27PNG render từWord,32mainaccuracyvalues/24CIs/16templates khớp nguồn;
+950sourcefiles nguyênSHA. Phiên nàykhôngmodel/bootstrap/unitrun mới.
+Word làtài liệu nền đểviếtreport, chưaclaimliteratureverified hoặcreportnộp/slidesdone.
+Chứaảnh/rawexcerpts nên private, chưa commit/push. Bước tiếp: nhóm dùngWord
+viết report, kiểmprimaryliterature, đọc/chọncases rồi làm slides trước03/12.
+
+## Metrics, CI và bộ viết report
+
+Point metrics: `results/analysis/conditions_ab_v1/latest.json` →
+`20261129T184726_538679Z/`. CI: [v33](stage1/v33/completion.md),
+`results/analysis/condition_ci_v1/`:24intervals,5.000resamples/seed42,95percentile,
+cluster(namespace,imageID), pooledrowweight, VI−EN pp. Pointwise/no multiplicity
+adjustment/no equivalence. Cả4 ΔFPRCI chứa0; không claim difference/equivalence.
+Accuracy gap A GemmaTally bị confound117VIinvalid. Chưa có B−A/model-effect CI.
+Tally sensitivity117 loại đúng3rewritten QA, giữ5corrected labels, báo cùng120.
+
+**Mới v34:** [5 figures PNG/SVG/PDF +6 CSV](stage1/v34/v2/index.html),
+[Results/Discussion](stage1/v34/RESULTS_AND_DISCUSSION.md),
+[workflow/reproduce](../docs/research/REPORT_ASSETS_V1.md). Casebook private
+`results/report_assets/v2/index.html`:21mẫu/168outputs, đủ4tasks, có ảnh,
+raw/GT/prompt/provenance. 24criteria/3empty slots giữ trongaudit, có cả recovery
+vàregression. Assistant xem ảnh và viết `case_notes.md`, chưahuman review mới,
+không sửa dữ liệu. Private bundle `exports/Report_Assets_EN_VI_v1_PRIVATE.zip`.
+
+Phiên này0modelcalls/0bootstraprerun; 8.000cells đối chiếuraw+parser+hashes,
+950protectedfiles nguyênSHA.22tests thựcpassed. Năm PNG đã xem; HTML structural
+checks đạt, chưa browser-render QA. V1assets giữ, v2sửa vị trílabelFPR,
+metrics/cases giữbytes. Core/runtime/frozen/review/raw không sửa.
+
+## Bước tiếp theo cụ thể
+
+Nhóm đọc casebook, chọn vài ví dụ có diễn giải thị giác chắc → viết report
+cuối (RelatedWork cần kiểm literature/novelty, chưa tra mới phiên này) → slides
+vàrehearsal trước03/12/2026 → review/release reproduction artifacts theo commit.
+Không cần modelruns mới, không mởRQ3/RQ4/training, không tự sửa/freeze gate.
+Casebook đã chuẩn bị, chưa tuyên bố human-validated failure taxonomy hoặc
+report/slides hoàn tất. Không commit/push phiên này.
 
 ## Nhật ký phiên bản mới
 
@@ -701,3 +725,188 @@ ZIP khớp local Git blob SHAs. Không giả author/sinh viên PR hoặc cloud/G
 Report/receipts mới ở stage1/v25. Runtime/data/freeze/raw smoke/history cũ nguyên
 bytes; M1 DONE, local M2 v1 DONE, M3 PARTIAL_QWEN_ONLY. Common execution base/
 sharding/PR integration/release mới/cloud verification còn chờ. Không main run mới.
+
+
+### v48 — 27/11/2026: Word hướng dẫn chung cho nhóm đã git pull
+
+Tạo một DOCX 9 trang về Git workspace, master/private assets, CPU setup, Colab,
+Kaggle/Secrets/GPU/BF16, gates, PR và backup. Phân biệt Phase A với lệnh main
+chưa tích hợp. Render bằng Word riêng và Poppler, xem đủ chín PNG cuối, AST parse
+chín Python cells. Không claim cloud passed hoặc chạy lại 527 tests; không GPU/
+freeze/dataset change. Giữ nguyên SHA master/bốn ZIP và protected inputs/evidence.
+Link Word được thêm vào README thực nghiệm; tài liệu mới chưa commit/push.
+Report mới stage1/v26; lịch sử completion trước đó giữ nguyên bytes.
+
+
+### v49 — 27/11/2026: Chuẩn bị Qwen EN trên RTX 3060
+
+Theo việc người dùng nhận Qwen EN/chọn local, tạo branch work/main-qwen-en và
+triển khai language sharding dùng shared runner, smoke bốn task và resume identity.
+589 tests mới chạy đạt, gồm 22 cases mới; hardware CUDA/cache đúng revision đạt.
+Candidate v2 giữ dữ liệu/research settings/grid, chưa freeze. Snapshots v1 source
+giữ nguyên trước edit; old receipt/raw/master/ZIP/inputs không đổi. Code mới cần
+approval/freeze v2 và pin implementation, không tái sử dụng receipt v1 sai hash.
+Đã gửi lựa chọn scope 8 EN smoke hoặc 8 smoke rồi 1.000 EN; đang chờ user reply.
+Không GPU generation hoặc commit/push mới. Stage1/v27 giữ receipts và bước tiếp.
+
+
+### v50 — 27/11/2026: Đã approve v2 và bắt đầu Qwen EN main
+
+Ghi nhận approval thật “oke, triển khai giúp mình” theo câu hỏi cụ thể: v2/pin,
+8 smoke EN rồi 1.000 EN nếu smoke đạt. Pin prerequisites và sharding thành commit
+riêng, commit config/receipt/release `01ccfed75bf71764c6ddd0f727c5f145fdd4946c`. Chạy từ
+standalone clone sạch, restore/verify 848 inputs gồm 783 ảnh, giữ WIP root.
+Smoke thật8/8valid khôngfailed/OOM/invalid; main1.000EN đang chạy, backup30s.
+Không model/ngôn ngữ khác, không full4.000; chưa paired metrics. Trạng thái và
+process artifacts ở stage1/v28; tiếp tục theo dõi, không khởi chạy lại output cũ.
+
+
+### v51 — 27/11/2026: Giữ 644 cells và resume sau Windows atomic-save error
+
+Run đầu bị PermissionError khi os.replace checkpoint; giữ nguyên 644 valid cells.
+Diagnostics synthetic tái hiện lỗi cả trong/ngoài sandbox, ngay cả không reader.
+Không sửa frozen core/precision/protocol. Dùng outer guard bắt lỗi save của pinned
+CLI, kiểm actual bytes rồi retry storage, resume chỉ missing cells. 100 synthetic
+saves với retry đạt; resume 356 đang chạy session32238. Không đếm một attempt
+chưa lưu thành GPU output đã biết; kết quả attempt đó không phục hồi được.
+Code bundle + master đã thử restore vào clone khác: 12 metadata files và 785assets,
+đúng protocol37227b88…, code clean, zero model calls. Không rerun 644 đã lưu.
+
+
+### v52 — 27/11/2026: Hoàn tất 1.000 Qwen EN và strict audit
+
+8smoke/1.000main đềuvalid, khôngfailed/missing/duplicate ở final records. Run đầu
+I/Oerror giữ644, resume356xong; prefix644/cácảnh/input proofs nguyênSHA. Không sửa
+core/protocol/precision hoặc chọn predictions; một attempt chưa lưu không có
+outcome, reportcallcount chỉupperbound1009, known saved1008. Resume có0 I/Oguard
+activation; storage synthetic tests100writes đạt. Strictcheck1.000cell/model/lang/
+source/prompt/GT/code/hash/dims, CSV và EN-onlymetrics đã có. Backup root=clone.
+Private ZIP2,76MiB đãverify, code bundle+master restore testedzeroGPU. Reportstage28
+đãfinalize. Không rerunQwenEN; cònQwenVI/Gemma vàpairedmetrics. Source3commits local,
+chưa push. History cũ giữ nguyên bytes, không claimstage1/fullRQ đãxong.
+
+
+### v53 — 29/11/2026: Audit Gemma EN/VI nhận từ nhóm, giữ strict baseline
+
+Đã đọc9files TV3:2.000main/16smoke, strict schema/parser và provenance/hash
+checks đạt. Main1861valid/139invalid,0failed/missing/duplicate; GemmaEN22invalid,
+VI117invalid. TallyQA VI117/120invalid,100đạt8tokenskhôngEOS; pairedcountvalid3.
+Smoke13/16valid, không coi là all-validM3pass. Protocolv1khácQwenENv2 nhưng cùng
+inputs/grid/prompts/GT/revisions/B/decoding; khácsettingsIDs và2sharding sources.
+Sourcefingerprints khớp masterv1, Gitexecutioncommit vẫnnull. KhôngrerunQwen,
+khôngsửa raw/parser/config/prompts/freeze.0GPUcalls, không unit-suite mới.
+ReportJSON/MDv29, updateREADME vàignoreprivatefolder. ChờQwenVI, giữdistinctrun
+identities khi ghép; sensitivity chỉ là đề xuất hậu nghiệm tách primary.
+
+
+### v54 — 29/11/2026: Setup và khởi chạy Gemma format diagnostic riêng
+
+Theo yêu cầu explicit mới, triển khai runner/config/prompts riêng, không đụng19
+frozen sources/main config/parser.16baseline replication →16newformat smoke →
+1.984remaining nếusmokevalid; NF4BF16/OptionB/revision giữ nguyên.15targetedtests
+passed sau sửa fixture thiếulanguage(lần đầu14pass/1fail), CPUplanpass.
+Gemma load thật3060Laptop6GB, sinh được và tái hiện invalidcounting ở EN/VI trên
+prompt cũ. Worker29028/session37655 đang chạy, khôngclaimfullrunhoàn tất.
+Evidence stagev30, rawdiagnosticprivate và fingerprints tách primary,0forced
+decoding/khôngretryinvalid. Giữjournalv22–v53bytes, không rerunQwen.
+
+
+### v55 — 29/11/2026: Smoke mới đạt16/16, Gemma full diagnostic tiếp tục
+
+Old16replication13valid/3invalid; newformat smoke16valid, tựmở fullremaining
+đúng approval. Snapshotstdout60/2.000newcells, không đọcrawcheckpoint.
+Khôngclaimfullcompleted/zeroinvalidtoàntập.19targetedrunner/analyzertestspass.
+Watcher25071 sẽ CPUaudit/package/report/context sau inference37655kết thúc;
+khônglaunchmodelmới. Worker đang chạy, khôngrerun khiresume. Giữprimarygates,
+source/config/GT và journalv22–v54bytes. Xemstagev30/progress_snapshot.json.
+
+
+### v56 — 30/11/2026: Gemma format diagnostic COMPLETED
+
+GPU worker kết thúc; auditstrict/sourcehash và packageverify đã thực hiện trên
+output thật. 2000/2.000newcells,2000valid,0invalid,
+0failed,0missing. Old16replicationrawsame
+16. Không thay primary;
+20runner/analyzertests córeceipt sau sửa tasklookup trong analyzer; giữ autoanalysis
+failurelog ban đầu, analysis0GPUcalls. Stagev30report/metrics/ZIP
+riêng; protectedSHA nguyên. Stop reason:None.
+
+
+### v57 — 30/11/2026: Qwen VI smoke đạt8/8 và main đang chạy
+
+Theo explicituserrequest, supplementalVIapproval táchkhỏiENreceipt, không sửa
+frozenconfig/prompts. PreflightprotocolEN/VI giống/envpackages khôngđổi;
+22shardingtests passed6,03s. RealGPU8VIsmokevalid0failed/storageevent;
+main1.000VI đang chạy session3857/PID11848, chưaclaimdone. Reuse pinnedrunner,
+NF4FP16/B/revision/budget8, storageguard exactbytes và missingonly nếuI/Oerror.
+KhôngrerunEN/Gemma hoặc bypass QA/freeze. Sẽaudit/package khiworkerexit.
+
+
+### v58 — 30/11/2026: Qwen VI 1.000 main hoàn tất
+
+8smokevalid,1.000VI recorded/993valid/7invalid,0failed/missing.
+1.008newGPUcalls đo được, giữfrozenQPENconfig/source/GT/ảnh; storageevents
+0, khôngretryinvalid.22shardingtests phiênnày; auditstrictCSV/
+pairedscorerdescriptivenoCI, privateZIPverify vàprotectedSHA đềuđạt.
+Mainbaselineđủ4.000recorded, vẫn139invalidGemmagốc. M1/M2khôngđổi,
+globalM3/completepairedCI/report chưaclaimdone. KhôngrerunQwenEN/Gemma.
+
+
+### v59 — 30/11/2026: Qwen Condition B COMPLETED
+
+Full2000/2.000,2000valid/0invalid/0failed/0missing,
+smoke riêng16/16; khôngmixsmoke/full. Source/precision/parser/QA giữ nguyên,
+exactGemmaBtemplates +32tokens. A vẫnprimary/Bposthoc, khôngcausalclaim riêngprompt/token.
+Scoringexports4conditions/2models dùngscorerhiệncó, sensitiv120/117,0newmodelcalls.
+Protectedfiles nguyênSHA, protocol/source/environment fingerprints córeceipt.
+Chưa tínhCI; khôngoverwritehistoricalraw/freeze hoặc retryinvalid.
+
+
+### v60 — 30/11/2026: Tính pairedimageclusterCI95% choA/B
+
+24CIs từ8.000rawoutputs đãverify,5.000resamples/seed42/95percentile,
+imageclusters/pooledrowweight,directionVI−EN. Reuse statistics.py unchanged,
+18bootstrap/exportadaptertests thựcpassed0,17s,0GPUcalls/sourcewrite.
+FPRCIcả4nhómchứa0; khôngclaimdifference/equivalence. AccuracyA CIexcludes0
+ởQwenRePOPE/Tally vàGemmaTally/Pet; GemmaTallycaveatformat117invalid.
+Bsecondaryvàsensitivity117 báo riêng, khôngmultipleadjust/p-values/causalclaim.
+Stagev33JSON/CSV/report/provenance; currentcontext cậpnhật, journalcũ giữbytes.
+Chưa cóCI hiệuứngB−A/modelcontrast. Tiếp theoanalysiswriteup/report/slides.
+
+
+### v61 — 30/11/2026: Bảng/biểu đồ và failure-case candidate cho report
+
+Từ8.000outputs/24CIs đã có:6fullprecisionCSV,5figuresPNG/SVG/PDF, Results/
+Discussion và private21case/168outputs đủ4tasks. Selectiondeterministic có
+recovery/regression,24slots/3empty; không đại diện frequency hoặc humanQA.
+0modelcalls/0bootstraprerun; 8.000cells matchedraw/parser/GT/hash/protocol,
+950inputs nguyênSHA.22tests thựcpassed. PNGs đã xem, HTML structuralverified,
+browserrender chưa làm. Figure05annotation sửa ởassetv2;v1giữ,CSV/casesgiữbytes.
+M1/M2DONE,M3historicalGemmasmoke13/16valid không tựpass. Source/raw/QA/freeze
+không sửa. PrivateZIPmanifestverified;README/workflow cậpnhật,journalgiữbytes.
+Tiếp theo nhóm đọc cases→report/literature→slides/rehearsal trước03/12→release.
+
+
+### v62 — 30/11/2026: Word tổng hợp nghiên cứu từ đầu đến trạng thái cuối hiện tại
+
+Đã tạo Word27trang/24bảng/1biểuđồ/4ảnh đểviết report: context/RQ, chronology,
+data/sampling/translationQA, adjudication/13labelcorrections/3customQA, imagepolicy,
+model/generation/parser/metrics, inferenceledger8.000, primaryA/posthocB results,
+paired/24CIs/sensitivity117, cases/gates/provenance/limitations,16exactprompts.
+Authorbundledpython; Wordhiddenreadonlyrender→bundledPoppler27PNG đãxemđủ;
+canonicalLOmissing, khôngdùngdesktopLO. Structural/numeric/sourcechecksđạt:
+32accuracyvalues/24CIentries/16templates,950protectedinputsunchanged.
+0modelcalls/0bootstrap/khôngunitrunmới. M1/M2DONE; M3caveatGemmasmokegiữ.
+PrivateDOCXkhôngpush, journalv22–v61giữbytes. Tiếp theo report/literature/slides.
+
+
+### v63 — 30/11/2026: Chuẩn bị công bố analysis và Word public theo từng commit
+
+Userchọn cảcodephântích,bảng/biểuđồ,Wordpublic. Táchworktree release,
+giữ3prerequisitesourcecommits27/11; khôngstageWIProot.632testsCPUđạt,
+5figuresreplaytừ32aggregate/24CIsđạt,0model/0bootstrapcalls.
+Wordpublic27trang bỏ4datasetphotos/per-sample rawcases kểcảorphanmedia,
+chỉ1CIplot;privateWordnguyênSHA. Public/privateguide,releaseverification,
+CI/scoring/runners/tests vàaggregateevidence đượcchọnallowlist.
+M1/M2giữDONE,M3caveatgiữ;chưaclaimpushthànhcôngởentrytrướccommitnày.
+Remote receipt được ghi sau push. Journalv22–v62giữbytes.

@@ -1,56 +1,60 @@
-# Benchmark VLM Anh–Việt
+# Benchmark VLM Anh Việt
 
-Zero-shot benchmark với Qwen2.5-VL-3B và Gemma 3 4B IT: khi cùng ảnh/nghĩa
-câu hỏi, đổi EN ↔ VI có làm thay đổi đáp án và hallucination không?
+Zero-shot paired EN–VI evaluation của Qwen2.5-VL-3B-Instruct và Gemma 3 4B IT:
+giữ cùng ảnh, ý nghĩa câu hỏi và GT, thay ngôn ngữ câu hỏi để đo hallucination,
+hiệu năng và độ nhất quán. Không training/fine-tuning.
 
-## Thành viên mới bắt đầu ở đây
+## Kết quả và tài liệu hiện tại
 
-**[HUONG_DAN_NHOM.md — hướng dẫn tổng hợp từ clone đến pull request](HUONG_DAN_NHOM.md)**
+- Main QA: **1.000 mẫu /783 ảnh**, RePOPE600, VSR120, TallyQA120, Pet160.
+- **8.000 experimental cells**: A4.000 primary +B4.000 post-hoc, tách smoke/replication.
+  A3.854valid/146invalid; B4.000valid; cả hai0failed/missing.
+- A dùng instruction gốc/8tokens. B đổi instruction và budget32tokens cùng lúc;
+  không thay primary, không tách được tác động riêng của hai yếu tố.
+- Cả hai dùng preprocessing OptionB: RGB kích thước nguồn → pinned processor.
+  Chữ B trong preprocessing khác ConditionB về prompt/budget.
+- 24 paired image-cluster CI95%,5.000resamples/seed42, hướng VI−EN.
+  Pointwise, chưa multiplicity adjustment/equivalence test; chưa B−A/model-effect CIs.
+- M1/M2 DONE. M3 giữ caveat lịch sử: Gemma baseline smoke13/16valid;
+  không đánh pass hồi tố dù đã nhận đủ main outputs. RQ3/RQ4 chưa triển khai.
 
-File này giải thích đề tài, cấu trúc, cài CPU/GPU, chọn ZIP review/workspace/pilot,
-review, pilot, analysis, chọn việc và commit/push. Không cần đọc toàn bộ lịch
-sử để bắt đầu; hướng dẫn chuyên sâu được link khi cần.
+**Bắt đầu đọc:**
 
-## Trạng thái hiện tại
+1. [Word tổng hợp công khai](reports/research_summary/Tong_hop_nghien_cuu_VLM_EN_VI_public_v1.docx)
+   — dữ liệu, phương pháp, tiến trình, kết quả, exact prompts và giới hạn.
+2. [Năm biểu đồ và sáu bảng CSV](reports/stage1/v34/v2/index.html)
+   — full precision; PNG/SVG/PDF. GitHub có thể hiển thị HTML dạng source;
+   clone repo rồi mở file này bằng trình duyệt để xem mục lục.
+3. [Results và Discussion](reports/stage1/v34/RESULTS_AND_DISCUSSION.md).
+4. [Hướng dẫn tái lập và public/private inputs](docs/research/PUBLIC_ANALYSIS_RELEASE_V1.md).
 
-- Pilot: mỗi model 20 lượt thật valid; 30 mẫu pilot đã human QA approved.
-- Main: đã tổng hợp18 JSON và Pet riêng, **972/1.000 mẫu đạt, 28 mẫu cần xử lý**,
-  giữ783ảnh/source labels. [Báo cáo và danh sách đối soát](reports/stage1/v16/completion.md).
-  [Policy Pet](docs/research/PET_SOURCE_REVIEW_V1.md) giữ nguyên. Candidate main
-  vẫn dùng draft; manifest tổng hợp mới lưu riêng, chưa final freeze.
-- Để chốt28mẫu cuối, dùng [HTML editor và hướng dẫn](reports/stage1/v17/completion.md):
-  sửa VI/nhãn, ghi lý do và tải JSON đối soát riêng; không sửa các JSON A/B cũ.
-- Review v2: A kiểm dịch và ảnh/nhãn, B kiểm lại cả hai; nhận riêng
-  `main_review_v2.zip`, mở `reports/stage1/v12/main_review/index.html`.
-  [Hướng dẫn review chi tiết từng bước cho A/B](docs/research/MAIN_REVIEW_V2.md).
-- Baseline v1: đã có metadata, runner bốn task và CPU dry-run 4.000 cells;
-  [hướng dẫn main](docs/research/BASELINE_V1.md). Chạy kiểm kế hoạch bằng
-  `.venv/Scripts/python.exe scripts/run_main.py plan`.
-- Main preprocessing đã chốt **Option B**: RGB kích thước nguồn → pinned
-  processor. Default candidate `configs/baseline_v3_option_b_v1.yaml` vẫn
-  chưa frozen. [Policy, bằng chứng và checklist M3](docs/research/MAIN_OPTION_B_V1.md).
-- Chưa freeze hoặc chạy 4.000 inference chính. RQ1–RQ2 là core;
-  RQ3–RQ4 là mở rộng có điều kiện. Không training/fine-tuning.
-- Không cần GPU để làm review, tests hoặc phân tích pilot đã có.
-- RePOPE-only A/B diagnostic: [report, metrics và lệnh](reports/validation/repope_image_ab_v1/report.md).
-  Đã chạy GPU thật 30 ảnh/240 measured cells, cả hai model valid, không OOM;
-  tái sử dụng 48 cells Phase 1. Đây không phải validation bốn task hoặc M3.
-  Nhóm đã chọn B sau diagnostic; main vẫn cần QA theo policy từng task và final freeze.
+Word public không nhúng ảnh dataset hoặc các đoạn raw answer theo mẫu.
+Bản đầy đủ và casebook21mẫu/168outputs được chia sẻ riêng trong nhóm.
 
-Trạng thái có bằng chứng và bước tiếp: [completion](reports/completion.md).
-Nguồn yêu cầu: [Handoff V3](docs/handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md).
-Git chứa code/manifests/reviews/evidence nhỏ; ảnh, weights, venv, ZIP và
-private results được giữ ngoài Git.
+## Tái tạo biểu đồ không cần GPU hoặc dữ liệu riêng tư
 
-## Tra cứu
+```powershell
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -e ".[dev]" -r requirements-report.txt
+.venv/Scripts/python.exe scripts/render_public_figures.py --output exports/public_figures_replay_v1
+.venv/Scripts/python.exe -m pytest -q
+```
 
-| Cần gì | Mở đâu |
-|---|---|
-| Hiểu project và tham gia | [Hướng dẫn nhóm](HUONG_DAN_NHOM.md) |
-| Tiến độ nghiên cứu và phân công 5 người | [Report TV1–TV5](docs/research/TEAM_PROGRESS_AND_ASSIGNMENT_V1.md) |
-| Việc P0 còn thiếu | [Implementation plan](docs/research/IMPLEMENTATION_PLAN_V3.md) |
-| Ảnh review và tiền xử lý VLM | [Image pipeline audit và kế hoạch pilot](reports/audits/2026-11-24/image_pipeline_audit.md) |
-| Protocol và tài liệu chuyên sâu | [Docs](docs/README.md) |
-| Bằng chứng/lịch sử | [Reports](reports/README.md) |
+Lệnh render dùng32aggregate rows và24CI đã tính, không inference hoặc bootstrap
+lại. Chọn output path mới cho mỗi replay; CSV công khai không chứa prediction
+theo sample. Các scripts tính lại từraw cần bộ inputs private đúng hash theo
+[release guide](docs/research/PUBLIC_ANALYSIS_RELEASE_V1.md).
 
-Lịch công bố theo từng phần và kiểm chứng tái lập: [release 21/11/2026](reports/releases/2026-11-21/README.md).
+## Tham gia và nguồn thực nghiệm
+
+[Hướng dẫn nhóm](HUONG_DAN_NHOM.md) giải thích setup/review/đóng góp;
+[handoff thực nghiệm](hướng%20dẫn%20thực%20nghiệm/README.md) giữ lịch sử bàn giao.
+Ưu tiên trạng thái mới trong [completion](reports/completion.md),
+[protocol V3](docs/research/RESEARCH_PROTOCOL_V3.md) và
+[hướng dẫn release](docs/research/PUBLIC_ANALYSIS_RELEASE_V1.md).
+Các stage reports giữ trạng thái tại thời điểm tạo, không sửa thành lịch sử mới.
+
+Code frozen v2 pin `01ccfed75bf71764c6ddd0f727c5f145fdd4946c`; các diagnostic
+có hashes/scope riêng. Chạy mới cần đúng QA/freeze/authorization, không lấy
+việc công bố code làm phê duyệt inference hoặc retry invalid.
+Không đưa ảnh/raw/review HTML/masterZIP/weights/tokens lên public Git.

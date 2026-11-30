@@ -1,0 +1,48 @@
+{
+  "at_utc": "2026-11-30T15:42:53.099844+00:00",
+  "status": "VERIFIED_BEFORE_PUSH",
+  "base_remote_main": "6e4373c306418fdb0068f2b2260721311c9ad9e7",
+  "existing_local_prerequisites": [
+    "ffaf6d9b06e464b619059fc2f5e2ef14b32c4d4b",
+    "a490d38c7618719df0786605e2dac3d4be17bb45",
+    "01ccfed75bf71764c6ddd0f727c5f145fdd4946c"
+  ],
+  "cpu_tests_passed": 632,
+  "cpu_tests_junit": "reports/releases/2026-11-30/cpu_tests.xml",
+  "public_figure_replay": {
+    "figures": 5,
+    "formats": [
+      "png",
+      "svg",
+      "pdf"
+    ],
+    "aggregate_rows": 32,
+    "saved_CIs": 24,
+    "new_model_calls": 0,
+    "new_bootstrap_runs": 0
+  },
+  "credential_pattern_audit_ready": true,
+  "candidate_audit_files": 681,
+  "public_word": "reports/research_summary/Tong_hop_nghien_cuu_VLM_EN_VI_public_v1.docx",
+  "public_word_sha256": "310b6c1449cec94b45b414a8af09d05655fb2b3c9915e8a4477fa22f1c269ec5",
+  "public_word_pages": 27,
+  "public_word_embedded_media": [
+    "word/media/image1.png"
+  ],
+  "dataset_photos_in_public_word": 0,
+  "per_sample_raw_case_sections_removed": true,
+  "all_public_word_pages_reviewed": true,
+  "private_word_sha256": "722e61a8968be550f3d6c7beb662220e3011607ca5278cb630e2ea0a800bcbdc",
+  "private_word_unchanged": true,
+  "private_assets_not_selected": [
+    "exports/",
+    "results/",
+    "data/raw/",
+    "TV3_gemma_en_vi_results_v1/"
+  ],
+  "scopes_preserved": {
+    "A": "Primary baseline",
+    "B": "Post-hoc joint instruction and budget diagnostic",
+    "M3": "Historical Gemma smoke13/16valid, no retroactive pass"
+  }
+}

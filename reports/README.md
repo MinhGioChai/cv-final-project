@@ -1,5 +1,7 @@
 # Mục lục báo cáo và bằng chứng
 
+**Release30/11:** [Wordpublic27trang](research_summary/Tong_hop_nghien_cuu_VLM_EN_VI_public_v1.docx), [5figures/6CSV](stage1/v34/v2/index.html), [Results/Discussion](stage1/v34/RESULTS_AND_DISCUSSION.md), [reproductionguide](../docs/research/PUBLIC_ANALYSIS_RELEASE_V1.md). Các mốc bên dưới giữ trạng thái lịch sử; xem completion cho trạng thái mới.
+
 | Cần xem | File hoặc thư mục |
 |---|---|
 | Trạng thái hiện tại và context qua phiên | [completion.md](completion.md) |
