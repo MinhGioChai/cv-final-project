@@ -56,3 +56,8 @@ Desktop.ini
 *.bin
 *.pem
 *.key
+
+# User-owned Codex handoff documents remain local only (01 Dec 2026).
+/docs/handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md
+/docs/archive/v42/03_CODEX_HANDOFF_V42.md
+/03_CODEX_HANDOFF_V42.md

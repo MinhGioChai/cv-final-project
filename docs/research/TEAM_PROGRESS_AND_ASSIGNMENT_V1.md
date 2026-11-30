@@ -207,7 +207,7 @@ Nguồn đối chiếu trong repo:
 
 - reports/completion.md và reports/stage1/v13/completion.md: trạng thái sống và evidence engineering mới nhất.
 - reports/stage1/v13/draft_plan.json, software_checks.json, dry_runs.json, package_check.json: grid/gates/tests/installed wheel.
-- docs/handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md; docs/research/RESEARCH_PROTOCOL_V3.md và IMPLEMENTATION_PLAN_V3.md: scope/priority/gates.
+- docs/research/RESEARCH_PROTOCOL_V3.md và IMPLEMENTATION_PLAN_V3.md: scope/priority/gates.
 - docs/research/BASELINE_V1.md và MAIN_REVIEW_V2.md: contract, runner và review A/B.
 - reports/stage1/v4 và v7: Qwen/Gemma pilot thật; reports/stage1/v10: pilot QA và main drafts.
 - Git b411688: baseline v1; 6dd1b25: review v2; d895db9: hướng dẫn reviewer. Repo github.com/MinhGioChai/cv-final-project.

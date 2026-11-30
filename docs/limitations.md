@@ -1,6 +1,6 @@
 # Giới hạn và quyết định còn mở
 
-Cập nhật 12/11/2026 theo [V3](handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md).
+Cập nhật 12/11/2026 theo [Protocol V3](research/RESEARCH_PROTOCOL_V3.md).
 Snapshot trước V3 (`archive/pre_v3/docs/limitations.md`, chỉ giữ local) giữ các mốc lịch sử;
 [protocol mới](research/RESEARCH_PROTOCOL_V3.md) ghi decisions/mapping hiện hành.
 

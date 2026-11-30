@@ -65,7 +65,7 @@ Sau đó người dùng đã chấp nhận toàn bộ bản dịch hiện tại 
 Đối soát annotations và nhận xét về bản dịch không tự xác nhận QA ảnh/nhãn
 hoặc có người duyệt thứ hai. CSV/draft V2 còn requires_review/pending, còn
 manifest inference V3 có translation approved và image QA pending. Theo
-[handoff hiện hành](handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md), áp dụng workflow
+[protocol hiện hành](research/RESEARCH_PROTOCOL_V3.md), áp dụng workflow
 QA này cho RQ1/RQ2; không tự mở thí nghiệm P1/P2.
 
 ## Cách kiểm tra

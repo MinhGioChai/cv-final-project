@@ -1,7 +1,7 @@
 # Research Protocol V3
 
 Audit 12/11, cập nhật quyết định preprocessing 24/11/2026. Tài liệu này diễn giải
-[handoff V3 của người dùng](../handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md) theo code
+yêu cầu V3 của người dùng (bản Codex handoff lưu nội bộ) theo code
 hiện có, không phải protocol đã frozen hoặc kết quả nghiên cứu. Khi khác biệt,
 ưu tiên chỉ dẫn mới của người dùng rồi V3; V4.2 là lịch sử/tham khảo.
 

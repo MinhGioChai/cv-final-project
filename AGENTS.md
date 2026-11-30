@@ -1,9 +1,10 @@
 # Project context and handoff
 
 At the start of a work session, read `reports/completion.md` and the latest
-linked stage completion report before deciding what to implement. The current
-specification is `docs/handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md`, supplied by the
-user on 2026-11-12. Then read `docs/research/RESEARCH_PROTOCOL_V3.md` and
+linked stage completion report before deciding what to implement. The public specification is the research protocol and implementation plan below.
+The user-supplied Codex handoff (2026-11-12) is retained locally only at
+`exports/local_context/handoffs/docs/handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md`
+when available; do not require it in a clean public clone. Then read `docs/research/RESEARCH_PROTOCOL_V3.md` and
 `docs/research/IMPLEMENTATION_PLAN_V3.md`. User instructions take priority.
 
 V3 supersedes V4.2 where they differ: RQ1 and RQ2 are mandatory P0; RQ3

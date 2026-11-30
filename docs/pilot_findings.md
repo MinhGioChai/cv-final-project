@@ -58,7 +58,7 @@ Full suite mới 19/11 đạt 197 tests; 144/v4 và 175/16-11 giữ là lịch s
 Các tests dùng dữ liệu tổng hợp; final real pilots có 20 records/model,
 diagnostic/development lặp cùng ảnh được ghi riêng, không tăng cỡ mẫu.
 
-Theo [V3](handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md), tiếp tục RQ1/RQ2 trước
+Theo [Protocol V3](research/RESEARCH_PROTOCOL_V3.md), tiếp tục RQ1/RQ2 trước
 paraphrase/visual evidence; không tự tạo negation riêng.
 Snapshot findings cũ (`archive/pre_v3/docs/pilot_findings.md`, chỉ giữ local) giữ lịch sử;
 các câu “chưa có model outputs” trong snapshot là trước run local v4.

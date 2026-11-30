@@ -2,7 +2,7 @@
 
 Protocol hiện hành được tập trung ở
 [Research Protocol V3](research/RESEARCH_PROTOCOL_V3.md). Xem
-[Handoff V3](handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md) cho yêu cầu người dùng và
+[Research Protocol V3](research/RESEARCH_PROTOCOL_V3.md) cho scope hiện hành và
 [Implementation Plan](research/IMPLEMENTATION_PLAN_V3.md) cho việc cần làm.
 
 ## Phân biệt implementation và kế hoạch

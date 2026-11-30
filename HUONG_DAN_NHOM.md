@@ -597,7 +597,7 @@ reviewer/time thật, model revisions và raw outputs; tạo version mới khi c
 ## 10. Tài liệu tra sâu
 
 - [Completion hiện tại](reports/completion.md), [checklist việc P0](docs/research/IMPLEMENTATION_PLAN_V3.md).
-- [Handoff V3](docs/handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md), [protocol nghiên cứu](docs/research/RESEARCH_PROTOCOL_V3.md).
+- [Protocol nghiên cứu V3](docs/research/RESEARCH_PROTOCOL_V3.md), [kế hoạch triển khai](docs/research/IMPLEMENTATION_PLAN_V3.md).
 - [Workflow review/import v2](docs/research/MAIN_REVIEW_V2.md), [pilot local/cloud](docs/run_local_colab_kaggle.md).
 - [Evaluation method](docs/research/EVALUATION_V1.md), [pilot outputs](reports/pilot_outputs/README.md).
 - [Báo cáo/evidence theo phiên](reports/README.md), [lịch sử completion v1–v21](reports/completion_history.md).

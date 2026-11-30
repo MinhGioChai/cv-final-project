@@ -1,7 +1,7 @@
 # Tài liệu lưu trữ
 
 Không dùng các file này làm chỉ đạo scope hiện hành. Mở
-[Handoff V3](../handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md) và
+[Protocol V3](../research/RESEARCH_PROTOCOL_V3.md) và
 [completion](../../reports/completion.md) trước.
 
 ## Thiết kế V4.2
@@ -10,7 +10,7 @@ Ba file gốc được chuyển từ project root, giữ nguyên bytes/checksum:
 
 - [Research outline](v42/01_RESEARCH_OUTLINE_V42.md).
 - [Kế hoạch công việc](v42/02_DRAFT_CONG_VIEC_V42.md).
-- [Codex handoff](v42/03_CODEX_HANDOFF_V42.md).
+- Codex handoff V4.2/V3 ???c g? kh?i c?y Git hi?n t?i theo y?u c?u01/12/2026; b?n sao c? checksum gi? local t?i `exports/local_context/handoffs/`.
 
 Project root giữ file chuyển tiếp cho các liên kết cũ. V4.2 vẫn hữu ích về
 chi tiết kỹ thuật chưa bị V3 thay thế, nhưng RQ mapping, priority của contrast/

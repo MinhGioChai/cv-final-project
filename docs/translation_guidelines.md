@@ -2,7 +2,7 @@
 
 **Hiện tại — 12/11/2026:** 30 bản VI trong manifest stage1_v3 đã được người
 dùng chấp nhận ngôn ngữ; cả 30 QA ảnh/nhãn còn pending. Không hỏi lại acceptance
-cũ hoặc tạo reviewer thứ hai. Theo [V3](handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md),
+cũ hoặc tạo reviewer thứ hai. Theo [Protocol V3](research/RESEARCH_PROTOCOL_V3.md),
 ưu tiên dữ liệu RQ1/RQ2; paraphrase/visual evidence là P1 có điều kiện,
 negation riêng là Future Work. [Protocol](research/RESEARCH_PROTOCOL_V3.md).
 
