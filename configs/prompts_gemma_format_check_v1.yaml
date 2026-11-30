@@ -1,0 +1,41 @@
+# Post-hoc format diagnostic. Never substitute this file for frozen baseline prompts.
+prompt_version: gemma_format_check_v1_posthoc
+tasks:
+  object_existence:
+    en: |-
+      {question}
+      Output exactly one answer: YES or NO.
+      Your entire response must be that answer only. Do not include an explanation, punctuation, or Markdown.
+    vi: |-
+      {question}
+      Chỉ xuất đúng một đáp án: YES hoặc NO.
+      Toàn bộ câu trả lời chỉ gồm đáp án đó. Không thêm giải thích, dấu câu hoặc Markdown.
+  spatial:
+    en: |-
+      Is this statement true for the image: "{question}"?
+      Output exactly one answer: TRUE or FALSE.
+      Your entire response must be that answer only. Do not include an explanation, punctuation, or Markdown.
+    vi: |-
+      Mệnh đề sau có đúng với ảnh không: "{question}"?
+      Chỉ xuất đúng một đáp án: TRUE hoặc FALSE.
+      Toàn bộ câu trả lời chỉ gồm đáp án đó. Không thêm giải thích, dấu câu hoặc Markdown.
+  counting:
+    en: |-
+      {question}
+      Output exactly one nonnegative integer, written using digits 0-9.
+      Your entire response must contain only the digits of your answer. Do not write a sentence, words, units, an explanation, punctuation, or Markdown.
+    vi: |-
+      {question}
+      Chỉ xuất đúng một số nguyên không âm, viết bằng các chữ số 0-9.
+      Toàn bộ câu trả lời chỉ gồm các chữ số của đáp án. Không viết thành câu, không thêm từ ngữ, đơn vị, giải thích, dấu câu hoặc Markdown.
+  fine_grained:
+    en: |-
+      {question}
+      Choose from these breeds: {candidates}.
+      Output exactly one uppercase letter from A to H corresponding to your answer.
+      Your entire response must be that letter only. Do not include an explanation, punctuation, or Markdown.
+    vi: |-
+      {question}
+      Chọn trong các giống sau: {candidates}.
+      Chỉ xuất đúng một chữ cái in hoa từ A đến H tương ứng với đáp án.
+      Toàn bộ câu trả lời chỉ gồm chữ cái đó. Không thêm giải thích, dấu câu hoặc Markdown.

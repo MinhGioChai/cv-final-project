@@ -21,6 +21,8 @@ dist/
 data/raw/
 data/external_images/
 results/
+# Received private GPU evidence: retain locally, do not publish raw answers/logs.
+/TV3_gemma_en_vi_results_v1/
 *.log
 
 # Generated review pages embed dataset images; share the private team ZIP instead.

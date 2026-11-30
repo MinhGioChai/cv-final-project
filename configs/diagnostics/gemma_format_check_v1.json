@@ -1,0 +1,18 @@
+{
+  "schema_version": "gemma_format_check_config_v1",
+  "scope": "posthoc_format_diagnostic_not_primary_baseline",
+  "baseline_root": "exports/qwen_en_runtime_v2",
+  "baseline_config": "configs/baseline_v3_team_final_v2.yaml",
+  "baseline_protocol_hash": "37227b8862f04b3ec050e47472de679bf38ec7a6751c61edc81ed08c0e01d546",
+  "received_main": "TV3_gemma_en_vi_results_v1/tv3_gemma_main_v1/gemma.jsonl",
+  "received_main_sha256": "9333ef4d2bcd9f976d426279c779e4a83346084bc4ad7aae9e0650f1579b83c0",
+  "prompts": "configs/prompts_gemma_format_check_v1.yaml",
+  "baseline_max_new_tokens": 8,
+  "diagnostic_max_new_tokens": 32,
+  "smoke_per_task": 2,
+  "expected_diagnostic_cells": 2000,
+  "require_all_valid_format_smoke_before_full": true,
+  "constrained_decoding": false,
+  "retry_invalid": false,
+  "automatic_precision_or_preprocess_fallback": false
+}
