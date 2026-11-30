@@ -1,0 +1,2 @@
+# CPU-only report rendering; inference dependencies/configuration are unchanged.
+matplotlib==3.10.8
