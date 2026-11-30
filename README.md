@@ -1,5 +1,9 @@
 # Benchmark VLM Anh Việt
 
+**01/12: Report tiếng Anh theo outline V2 đã viết — 33 trang, 22 trang nội dung chính.**
+Bản đầy đủ giữ local (có ảnh/raw); [nội dung, verification và trạng thái](reports/stage1/v37/completion.md).
+Codex handoff đã gỡ khỏi cây Git hiện tại, bản sao giữ trên máy.
+
 Zero-shot paired EN–VI evaluation của Qwen2.5-VL-3B-Instruct và Gemma 3 4B IT:
 giữ cùng ảnh, ý nghĩa câu hỏi và GT, thay ngôn ngữ câu hỏi để đo hallucination,
 hiệu năng và độ nhất quán. Không training/fine-tuning.

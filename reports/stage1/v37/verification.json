@@ -1,0 +1,30 @@
+{
+  "date_local": "2026-12-01",
+  "timezone": "Asia/Saigon",
+  "docx_sha256": "d9e8ed5dee15d811408021e130cd2522a7edb2dd15630eafda4e058236981ad9",
+  "pages": 33,
+  "main_pages": 22,
+  "main_page_range": [
+    2,
+    23
+  ],
+  "abstract_words": 224,
+  "exact_templates_verified": 16,
+  "main_accuracy_values_verified": 32,
+  "CI_rows_verified": 24,
+  "case_raw_outputs_verified": 40,
+  "protected_files_verified_unchanged": 950,
+  "tables": 26,
+  "figures_and_photos": 6,
+  "native_equations": 4,
+  "empty_pages": 0,
+  "new_model_calls": 0,
+  "new_bootstrap_runs": 0,
+  "unit_tests_rerun": false,
+  "renderer": "Microsoft Word hidden read-only COM → PDF → bundled Poppler 120dpi",
+  "packaged_renderer_blocker": "LibreOffice soffice.exe absent; fallback used",
+  "visual_review": "All 33 page PNGs inspected; later unchanged pages reused by pixel comparison; changed final pages re-inspected. No clipping, blank page, split case table or missing Vietnamese glyph observed.",
+  "final_visual_pages": 33,
+  "local_handoff_copies": 3,
+  "handoff_removal_commit": "aa393f3"
+}

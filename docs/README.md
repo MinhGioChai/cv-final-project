@@ -5,6 +5,7 @@ Mục lục này dành cho lúc cần chi tiết; completion ghi trạng thái s
 
 | Nội dung | Tài liệu |
 |---|---|
+| Research report tiếng Anh theo outline V2 (bản đầy đủ local) | [Nội dung/verification 33trang](../reports/stage1/v37/completion.md) |
 | Yêu cầu hiện hành | [Protocol V3 và scope](research/RESEARCH_PROTOCOL_V3.md) |
 | Thiết kế/metrics/gates nghiên cứu | [Research Protocol](research/RESEARCH_PROTOCOL_V3.md) |
 | Checklist công việc P0/P1 | [Implementation Plan](research/IMPLEMENTATION_PLAN_V3.md) |

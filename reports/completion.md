@@ -1,102 +1,75 @@
 # Completion — trạng thái và context hiện tại
 
-**v64 · 01/12/2026 (Asia/Saigon).** Latest: [public release30/11](releases/2026-11-30/README.md); [Word synthesis v35](stage1/v35/completion.md); [report assets v34](stage1/v34/completion.md).
-Specification: [Handoff V3](../docs/handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md),
-[Protocol V3](../docs/research/RESEARCH_PROTOCOL_V3.md),
-[Implementation Plan V3](../docs/research/IMPLEMENTATION_PLAN_V3.md).
-History v1–v21 ở `completion_history.md`; mọi byte nhật ký v22–v63 giữ bên dưới.
+**v65 · 01/12/2026 (Asia/Saigon).** Latest: [English research report và local handoff](stage1/v37/completion.md).
+Đọc [Protocol V3](../docs/research/RESEARCH_PROTOCOL_V3.md) và
+[Implementation Plan V3](../docs/research/IMPLEMENTATION_PLAN_V3.md) cho scope/gates;
+trạng thái mới nhất ở đây. Codex handoff V3/V4.2 đã được gỡ khỏi cây Git hiện tại
+theo yêu cầu người dùng; bản sao nguyên bytes ở `exports/local_context/handoffs/`.
+History v1–v21 ở `completion_history.md`; mọi byte journal v22–v64 giữ bên dưới.
 
-## Trạng thái đã kiểm chứng
+## Research report tiếng Anh theo outline V2
 
-- M1 DONE: 1.000 mẫu /783 ảnh, bản dịch/GT/proofs đã chốt. Manifest final
+Đã viết `exports/EN_VI_VLM_Research_Report_English_v1.docx`: **33 trang, 22 trang
+nội dung chính** (trang2–23), abstract224words, 11sections, references12nguồn
+primary/official và appendicesA–F. 26tables,1CIplot,4maincases+1supplementaryphoto,
+16exactprompts,24CIs. Người dùng tự làm bìa, không tạo tên/MSSV/trường/giảng viên.
+Bản đầy đủ chứa ảnh/raw nên **giữ local**, chưa push Word này lên publicGitHub.
+SHA-256: `d9e8ed5dee15d811408021e130cd2522a7edb2dd15630eafda4e058236981ad9`.
+
+Đã đối chiếu RelatedWork/architecture với POPE,RePOPE,CLAIM,counterfactual
+object-removal,VSR,TallyQA,Pet,Qwen,Gemma,QLoRA,Efron và HFofficialdocs.
+Đóng góp là controlled empirical benchmark, không claim first multilingual
+hallucination hoặc causal attention mechanism. A giữ frozenprimary8tokens;
+B strongerinstruction+32tokens là posthoc, nhấn mạnh completecoverage nhưng
+không thay A hoặc tách causal prompt/budget. Tally117 chỉ loại3rewrittenQA,
+giữ5labelcorrections. Pet giữ sourcebreed-label exception; A/Breview sequential.
+
+Bundled renderer thiếu soffice; đã dùng WordCOMhidden/read-only→PDF→PNG và
+xem đủ33trang. Kiểm32accuracyvalues/24CIrows/16templates/40caserawoutputs đạt;
+950protectedfiles nguyênSHA. Khôngmodelcalls/bootstrap/unit-test rerun mới.
+632CPUtests là lượt30/11, không ghi lại thành test mới. Builder/verification/render
+nội bộ ở `reports/maintenance/2026-12-01/english_report_v1/`.
+
+## Inference đã hoàn tất và gates giữ nguyên
+
+- 1.000pairedsamples/783images; M1DONE, M2DONE. Manifest final
   `data/main/adjudicated_confirmed_v1/main_reviewed.csv`, SHA
   `15a4e887599a43c22e5417a45fca0fd214b7af5c466c06f77d5e3cd9dd8a8400`.
-- M2 DONE: receipts/configs v1/v2 giữ nguyên. Qwen protocol v2
-  `37227b8862f04b3ec050e47472de679bf38ec7a6751c61edc81ed08c0e01d546`.
-  Gemma A giữ protocol v1 `74353c78c3bbed176b75fd1bae6792bc8cf7c8eebaac4383829ac4cdc0cc9d69`;
-  compatibility audit ở [v29](stage1/v29/gemma_received_audit.md), không viết lại raw identities.
-- M3 không tự đánh pass hồi tố: Gemma baseline smoke13/16 valid, dù main
-  outputs đã đầy đủ. Giữ lịch sử và caveat; không giấu invalid hoặc tạo waiver.
-- Pilot cả hai model đã hoàn tất; không còn Gemma setup/pilot pending.
-- Preprocessing Option B giữ RGB ảnh gốc → pinned processor; không thumbnail512.
-  Đây là policy khác với chữ B trong prompt diagnostic bên dưới.
+- 8.000experimentalcells =A4.000+B4.000; 7.854valid/146invalid,0failed/missing.
+  A3.854valid, B4.000valid. Không gộp extrasmoke/Gemmabaseline_replication.
+- Qwen NF4FP16, Gemma NF4BF16; modelpins/processor/GT giữ nguyên trong model.
+  Image OptionB sourceRGB→processor không phải output ConditionB.
+- M3 không tự đánh all-validpass: historicalGemmasmoke13/16valid; giữ deviation
+  dù fulloutputs đã đủ. RePOPE-onlyimage240cells không thay four-task M3.
+- Pilot cả hai models đã hoàn tất với bằng chứng thật; không còn Gemmapilotpending.
+- 24pairedVI−ENCI,5.000resamples/seed42,95percentile,imageclusters,pointwise;
+  cả4ΔFPRCI chứa0 không chứng minh equivalence. Chưa directB−A/model-effectCI.
+  Không inference lại, thêmRQ3/RQ4/training hoặc tự sửa protocol/freeze.
 
-## Inference đã xong — không chạy lại khi resume
+## Artifacts và Git boundaries
 
-8.000 experimental cells: A4.000 primary +B4.000 post-hoc, loại extra smoke/
-Gemma baseline_replication. 7.854valid/146invalid,0failed/missing. A3.854valid/
-146invalid, B4.000valid. Qwen A VI7invalid đều TallyQA sốâm; Gemma A139invalid
-(EN22/VI117). Không clamp hoặc trích số trong câu để chấm lại primary.
+Pointmetrics: `results/analysis/conditions_ab_v1/latest.json`; CI:
+`results/analysis/condition_ci_v1/`; [publicfigures/tablesv34](stage1/v34/v2/index.html).
+Privatecasebook `results/report_assets/v2/index.html` có21samples/168outputs,
+purposefulselection, không phải 1.000sampleinteractiveexplorer/humanvalidatedtaxonomy.
+Giữ privateWord VN27trang nguyênSHA và [Wordpublicđợttrước](research_summary/Tong_hop_nghien_cuu_VLM_EN_VI_public_v1.docx).
+[Publicreleasev36](stage1/v36/completion.md) và [reproductionguide](../docs/research/PUBLIC_ANALYSIS_RELEASE_V1.md).
 
-Evidence: [Qwen EN v28](stage1/v28/completion.md), [Gemma A v29](stage1/v29/gemma_received_audit.md),
-[Gemma B v30](stage1/v30/completion.md), [Qwen VI v31](stage1/v31/completion.md),
-[Qwen B v32](stage1/v32/completion.md). A8tokens; B strongerinstructions+32tokens,
-posthoc không thay baseline, không tách causal prompt/budget. Qwen NF4/FP16,
-Gemma NF4/BF16/modelpins/processor/GT cố định trong model.
-
-Runtime frozen clean clone `exports/qwen_en_runtime_v2`, commit
-`01ccfed75bf71764c6ddd0f727c5f145fdd4946c`. Source/receipt commits được đưa vào đợt công bố30/11; xem release receipt để kiểm trạng thái remote; root có WIP nhiều phiên, không reset/stage tất cả. Private master
-`exports/VLM_ENVI_Main_Inference_Team_v1.zip` chứa source cũ: không chép đè
-source trong pinned clone. Các ZIP/raw/images vẫn private/ignored.
-
-## Đã push code phân tích và tài liệu public lên main
-
-Theo lựa chọn của người dùng, đã push code diagnostic/analysis/CI, public
-aggregate tables/figures và Word public27trang. Giữ nguyên ba source-pin commits
-ffaf6d9/a490d38/01ccfed; không đổi hash runtime lịch sử. Worktree release riêng,
-không gom WIP root.632tests CPU passed, tái tạo5figures từ32aggregate rows/24CIs
-khôngGPU/khôngbootstrap mới. Word public bỏ4datasetphotos và per-sample raw
-case sections, chỉ còn1CIplot; privateWord giữSHA nguyên. Xem
-[release guide](../docs/research/PUBLIC_ANALYSIS_RELEASE_V1.md) và
-[verification trước push](releases/2026-11-30/verification.json).
-Đã xác minh origin/main tại payload2b03b92; bảy commits được push riêng theo nhóm. [Remote receipt](releases/2026-11-30/push_receipt.json). 632tests là lượt30/11, không chạy lại hôm01/12. Chặn approval-usage-limit trước đó đã được giải quyết qua cơ chế xét duyệt bình thường.
-Không thêm RQ3/RQ4/inference hoặc tự thay M3. Bản đầy đủ vẫn trongexports.
-
-## Word tổng hợp toàn bộ nghiên cứu
-
-Đã tạo `exports/Tong_hop_nghien_cuu_VLM_EN_VI_v1.docx`, 27 trang, 24 bảng,
-1 biểu đồ và 4 ảnh case. Nội dung: tiến trình09–30/11, RQ/scope, sampling và
-QA/adjudication/Pet exception, 13corrected labels/3customQA, image diagnostic,
-modelpins/NF4/dtypes, baselineA8tokens và posthocB32tokens, strictparser/metrics,
-8.000cells, paired/CI/sensitivity117, failurecases, gates/reproducibility,
-limitations, hướngviếtreport,16exactprompts và20nhómnguồn. [Evidencev35](stage1/v35/completion.md).
-Đã kiểm27PNG render từWord,32mainaccuracyvalues/24CIs/16templates khớp nguồn;
-950sourcefiles nguyênSHA. Phiên nàykhôngmodel/bootstrap/unitrun mới.
-Word làtài liệu nền đểviếtreport, chưaclaimliteratureverified hoặcreportnộp/slidesdone.
-Chứaảnh/rawexcerpts nên private; bản public đã push riêng. Bước tiếp: nhóm dùngWord
-viết report, kiểmprimaryliterature, đọc/chọncases rồi làm slides trước03/12.
-
-## Metrics, CI và bộ viết report
-
-Point metrics: `results/analysis/conditions_ab_v1/latest.json` →
-`20261129T184726_538679Z/`. CI: [v33](stage1/v33/completion.md),
-`results/analysis/condition_ci_v1/`:24intervals,5.000resamples/seed42,95percentile,
-cluster(namespace,imageID), pooledrowweight, VI−EN pp. Pointwise/no multiplicity
-adjustment/no equivalence. Cả4 ΔFPRCI chứa0; không claim difference/equivalence.
-Accuracy gap A GemmaTally bị confound117VIinvalid. Chưa có B−A/model-effect CI.
-Tally sensitivity117 loại đúng3rewritten QA, giữ5corrected labels, báo cùng120.
-
-**Mới v34:** [5 figures PNG/SVG/PDF +6 CSV](stage1/v34/v2/index.html),
-[Results/Discussion](stage1/v34/RESULTS_AND_DISCUSSION.md),
-[workflow/reproduce](../docs/research/REPORT_ASSETS_V1.md). Casebook private
-`results/report_assets/v2/index.html`:21mẫu/168outputs, đủ4tasks, có ảnh,
-raw/GT/prompt/provenance. 24criteria/3empty slots giữ trongaudit, có cả recovery
-vàregression. Assistant xem ảnh và viết `case_notes.md`, chưahuman review mới,
-không sửa dữ liệu. Private bundle `exports/Report_Assets_EN_VI_v1_PRIVATE.zip`.
-
-Phiên này0modelcalls/0bootstraprerun; 8.000cells đối chiếuraw+parser+hashes,
-950protectedfiles nguyênSHA.22tests thựcpassed. Năm PNG đã xem; HTML structural
-checks đạt, chưa browser-render QA. V1assets giữ, v2sửa vị trílabelFPR,
-metrics/cases giữbytes. Core/runtime/frozen/review/raw không sửa.
+Runtime pin `01ccfed75bf71764c6ddd0f727c5f145fdd4946c` giữ nguyên; không chép
+source cũ từ masterZIP lên pinnedclone. Root vẫn `work/main-qwen-en` với WIP:
+khôngreset/pull/stageall. Publication qua worktree riêng `exports/publication_analysis_v1`.
+Handoff removal đã push commit `aa393f3`; giữ historicalGitcommits, khôngrewritehistory.
+Ba handoffdocs hiện ignored/untracked và còn trên máy; public AGENTS dùng
+Protocol/Plan, local Codex có thể đọc backupV3 khi có. Frozenconfigs/raw/review/images
+và sourcepin không sửa. Team handoff runtime/scripts vẫn giữ.
 
 ## Bước tiếp theo cụ thể
 
-Nhóm đọc casebook, chọn vài ví dụ có diễn giải thị giác chắc → viết report
-cuối (RelatedWork cần kiểm literature/novelty, chưa tra mới phiên này) → slides
-vàrehearsal trước03/12/2026 → review/release reproduction artifacts theo commit.
-Không cần modelruns mới, không mởRQ3/RQ4/training, không tự sửa/freeze gate.
-Casebook đã chuẩn bị, chưa tuyên bố human-validated failure taxonomy hoặc
-report/slides hoàn tất. Đã công bố phần được chọn; root WIP và dữ liệu nội bộ được giữ nguyên.
+Nhóm đọc Word tiếng Anh, kiểm diễn giải/cases/citations và bổ sung trang bìa,
+thông tin tác giả/môn học theo xác nhận người dùng; làm slides/rehearsal trước03/12/2026.
+Report đã viết, chưa tuyên bố nhóm/giảng viên đã duyệt hoặc slides đã xong.
+Không cần modelruns mới cho nội dung hiện tại. Nếu muốn công bố Word tiếng Anh,
+chuẩn bị bản public bỏ datasetphotos/per-sampleraw theo boundary trước đó.
 
 ## Nhật ký phiên bản mới
 
@@ -922,3 +895,18 @@ nguyênSHA.5PNGpublicreplaykhớpbyte;5SVGchỉtrimwhitespace,XMLgeometry/textkh
 Gitdiffcheckđạt;khôngforcepush/khôngstageWIProot. Approvalusage-limit30/11
 đãqua, tiếp tụcbằngapproval01/12 bìnhthường. Receiptghi exactpayloadcommit,
 khôngtựđánhM3DONE. Journalv22–v63giữbytes;tiếptheoreport/literature/slides.
+
+### v65 — 01/12/2026: English research report theo outline V2 và local Codex handoff
+
+Hoàn thành Word tiếng Anh33trang/22trangmain,11sections/appendicesA–F,
+26tables/1CIplot/5photos,16exactprompts/24CIs,12primarysources được đối chiếu.
+Người dùng tự làm bìa. FullWord ởexports giữ nội bộ; không pushphotos/raw.
+Đãrender/xem33pages, verify32accuracy/24CI/16templates/40rawcaseoutputs;
+950protectedfiles nguyênSHA,0modelcalls/bootstrap/unittestrerun.
+632tests vẫn evidence30/11. [Evidencev37](stage1/v37/completion.md).
+
+Theo yêu cầu, gỡ3Codexhandoffdocs khỏi currentGitHubtree (commitaa393f3),
+giữ verifiedlocalbackups/ignoredoriginals. Activepubliclinks/AGENTS dùngProtocol/Plan;
+khôngrewritehistory hoặc xóa teamhandoffruntime. RootWIP giữ, published riêng.
+M1/M2DONE/M3historicalGemma13/16caveat; Aprimary/Bposthoc giữ nguyên.
+Bước tiếp: nhóm reviewreport/cases/citations, thêm bìa, làm slides/rehearsal03/12.
