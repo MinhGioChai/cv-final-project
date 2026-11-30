@@ -33,3 +33,11 @@ có rows tổnghợp. Word đầy đủ và các input tái phân tích được
 
 Trạng thái remote được xác minh sau các lượt push, ghi vào push receipt;
 verification phía trên là bằng chứng trước push, không tự suy publish thành công.
+
+
+## Xác minh công bố ngày 01 tháng 12
+
+Đã push bảy commits và xác minh payload trên `origin/main` tại
+`2b03b92675f2d81762644a8d98d2f77a0d107720`. [Push receipt](push_receipt.json)
+ghi từng commit/message và các boundaries. Các kiểm thử632passed thuộc
+lượt30/11, không được ghi thành test mới khi resume01/12.

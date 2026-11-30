@@ -1,0 +1,62 @@
+{
+  "verified_at_utc": "2026-11-30T18:46:32.862740+00:00",
+  "local_date": "2026-12-01",
+  "repository": "https://github.com/MinhGioChai/cv-final-project",
+  "branch": "main",
+  "payload_commit": "2b03b92675f2d81762644a8d98d2f77a0d107720",
+  "remote_head_observed": "2b03b92675f2d81762644a8d98d2f77a0d107720",
+  "remote_head_check": "git ls-remote origin refs/heads/main",
+  "status": "PAYLOAD_PUSH_VERIFIED",
+  "separate_fast_forward_pushes": true,
+  "force_push": false,
+  "commits": [
+    {
+      "commit": "ffaf6d9b06e464b619059fc2f5e2ef14b32c4d4b",
+      "title": "feat(review): pin source-bound final annotation prerequisites"
+    },
+    {
+      "commit": "a490d38c7618719df0786605e2dac3d4be17bb45",
+      "title": "feat(inference): pin language-specific main execution and resume isolation"
+    },
+    {
+      "commit": "01ccfed75bf71764c6ddd0f727c5f145fdd4946c",
+      "title": "feat(protocol): pin approved v2 freeze and local Qwen EN execution scope"
+    },
+    {
+      "commit": "324e077671636b3ffc9519539012985c0b790410",
+      "title": "feat(diagnostics): publish isolated prompt-format checks for both VLMs"
+    },
+    {
+      "commit": "e72e0bfb5a06aa8ce7a3cd438979fbb6833310e3",
+      "title": "feat(analysis): add paired scoring cluster CIs and CPU figure replay"
+    },
+    {
+      "commit": "88626483fb20e09bf4fda51a324ea194fb998853",
+      "title": "docs(results): publish aggregate A/B metrics and paired uncertainty"
+    },
+    {
+      "commit": "2b03b92675f2d81762644a8d98d2f77a0d107720",
+      "title": "docs(report): publish research synthesis and reproduction guide"
+    }
+  ],
+  "public_word": "reports/research_summary/Tong_hop_nghien_cuu_VLM_EN_VI_public_v1.docx",
+  "public_word_sha256": "310b6c1449cec94b45b414a8af09d05655fb2b3c9915e8a4477fa22f1c269ec5",
+  "private_word_unchanged": true,
+  "protected_files_unchanged": 950,
+  "tests": {
+    "passed": 632,
+    "run_date": "2026-11-30",
+    "rerun_on_resume": false,
+    "receipt": "reports/releases/2026-11-30/cpu_tests.xml"
+  },
+  "public_figure_replay": "5 PNGs byte-identical to original saved figures; 0 model calls / 0 new bootstrap runs",
+  "SVG_publication": "Trim generated trailing spaces; XML geometry/text verified unchanged; original local SVGs preserved",
+  "previous_blocker": "Automatic approval-review usage limit on30/11; commit action not executed. Resumed through normal approval on01/12.",
+  "root_WIP_staged_or_reset": false,
+  "images_raw_private_ZIPs_weights_tokens_uploaded": false,
+  "gates": {
+    "M1": "DONE",
+    "M2": "DONE",
+    "M3": "Historical Gemma smoke13/16valid; not retroactively passed"
+  }
+}

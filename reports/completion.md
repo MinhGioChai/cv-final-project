@@ -1,10 +1,10 @@
 # Completion — trạng thái và context hiện tại
 
-**v63 · 30/11/2026 (Asia/Saigon).** Latest: [public release30/11](releases/2026-11-30/README.md); [Word synthesis v35](stage1/v35/completion.md); [report assets v34](stage1/v34/completion.md).
+**v64 · 01/12/2026 (Asia/Saigon).** Latest: [public release30/11](releases/2026-11-30/README.md); [Word synthesis v35](stage1/v35/completion.md); [report assets v34](stage1/v34/completion.md).
 Specification: [Handoff V3](../docs/handoffs/EN_VI_VLM_CODEX_HANDOFF_V3.md),
 [Protocol V3](../docs/research/RESEARCH_PROTOCOL_V3.md),
 [Implementation Plan V3](../docs/research/IMPLEMENTATION_PLAN_V3.md).
-History v1–v21 ở `completion_history.md`; mọi byte nhật ký v22–v62 giữ bên dưới.
+History v1–v21 ở `completion_history.md`; mọi byte nhật ký v22–v63 giữ bên dưới.
 
 ## Trạng thái đã kiểm chứng
 
@@ -39,9 +39,9 @@ Runtime frozen clean clone `exports/qwen_en_runtime_v2`, commit
 `exports/VLM_ENVI_Main_Inference_Team_v1.zip` chứa source cũ: không chép đè
 source trong pinned clone. Các ZIP/raw/images vẫn private/ignored.
 
-## Công bố code phân tích và tài liệu public
+## Đã push code phân tích và tài liệu public lên main
 
-Theo lựa chọn của người dùng, chuẩn bị code diagnostic/analysis/CI, public
+Theo lựa chọn của người dùng, đã push code diagnostic/analysis/CI, public
 aggregate tables/figures và Word public27trang. Giữ nguyên ba source-pin commits
 ffaf6d9/a490d38/01ccfed; không đổi hash runtime lịch sử. Worktree release riêng,
 không gom WIP root.632tests CPU passed, tái tạo5figures từ32aggregate rows/24CIs
@@ -49,7 +49,7 @@ khôngGPU/khôngbootstrap mới. Word public bỏ4datasetphotos và per-sample r
 case sections, chỉ còn1CIplot; privateWord giữSHA nguyên. Xem
 [release guide](../docs/research/PUBLIC_ANALYSIS_RELEASE_V1.md) và
 [verification trước push](releases/2026-11-30/verification.json).
-Push theo các nhóm commit riêng; trạng thái remote được ghi sau khi xác minh.
+Đã xác minh origin/main tại payload2b03b92; bảy commits được push riêng theo nhóm. [Remote receipt](releases/2026-11-30/push_receipt.json). 632tests là lượt30/11, không chạy lại hôm01/12. Chặn approval-usage-limit trước đó đã được giải quyết qua cơ chế xét duyệt bình thường.
 Không thêm RQ3/RQ4/inference hoặc tự thay M3. Bản đầy đủ vẫn trongexports.
 
 ## Word tổng hợp toàn bộ nghiên cứu
@@ -63,7 +63,7 @@ limitations, hướngviếtreport,16exactprompts và20nhómnguồn. [Evidencev35
 Đã kiểm27PNG render từWord,32mainaccuracyvalues/24CIs/16templates khớp nguồn;
 950sourcefiles nguyênSHA. Phiên nàykhôngmodel/bootstrap/unitrun mới.
 Word làtài liệu nền đểviếtreport, chưaclaimliteratureverified hoặcreportnộp/slidesdone.
-Chứaảnh/rawexcerpts nên private, chưa commit/push. Bước tiếp: nhóm dùngWord
+Chứaảnh/rawexcerpts nên private; bản public đã push riêng. Bước tiếp: nhóm dùngWord
 viết report, kiểmprimaryliterature, đọc/chọncases rồi làm slides trước03/12.
 
 ## Metrics, CI và bộ viết report
@@ -96,7 +96,7 @@ cuối (RelatedWork cần kiểm literature/novelty, chưa tra mới phiên này
 vàrehearsal trước03/12/2026 → review/release reproduction artifacts theo commit.
 Không cần modelruns mới, không mởRQ3/RQ4/training, không tự sửa/freeze gate.
 Casebook đã chuẩn bị, chưa tuyên bố human-validated failure taxonomy hoặc
-report/slides hoàn tất. Không commit/push phiên này.
+report/slides hoàn tất. Đã công bố phần được chọn; root WIP và dữ liệu nội bộ được giữ nguyên.
 
 ## Nhật ký phiên bản mới
 
@@ -910,3 +910,15 @@ chỉ1CIplot;privateWordnguyênSHA. Public/privateguide,releaseverification,
 CI/scoring/runners/tests vàaggregateevidence đượcchọnallowlist.
 M1/M2giữDONE,M3caveatgiữ;chưaclaimpushthànhcôngởentrytrướccommitnày.
 Remote receipt được ghi sau push. Journalv22–v62giữbytes.
+
+
+### v64 — 01/12/2026: Hoàn tất push code phân tích kết quả và Word public
+
+Xác minhremote main=2b03b92675f2d81762644a8d98d2f77a0d107720 sau7commitspush
+riêng:3sourcepins27/11,diagnostic324e077,analysise72e0bf,result8862648,
+report2b03b92.632testsCPU làlượt30/11; khôngrerun/inference/bootstrap mới.
+PublicWord27trang bỏdatasetphotos/per-sampleraw;privateWordvà950inputs
+nguyênSHA.5PNGpublicreplaykhớpbyte;5SVGchỉtrimwhitespace,XMLgeometry/textkhớp.
+Gitdiffcheckđạt;khôngforcepush/khôngstageWIProot. Approvalusage-limit30/11
+đãqua, tiếp tụcbằngapproval01/12 bìnhthường. Receiptghi exactpayloadcommit,
+khôngtựđánhM3DONE. Journalv22–v63giữbytes;tiếptheoreport/literature/slides.
