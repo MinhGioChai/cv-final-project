@@ -1,0 +1,14 @@
+{
+  "new_model_calls": 0,
+  "source_records": 8000,
+  "paired_groups": 4,
+  "paired_rows": 4000,
+  "CI_rows": 24,
+  "all_point_estimates_match_scored_metrics": true,
+  "all_source_checksums_unchanged": true,
+  "source_export_matches_verified_archive": true,
+  "bootstrap_source_unchanged": true,
+  "output": "results/analysis/condition_ci_v1",
+  "ci_json_sha256": "812d44d404c490e627d72fafedd376142c92db8c9a3c27939141aecd8fc4f9a6",
+  "ci_csv_sha256": "d9496cfc150096626c433154048ac090604658ea27ad95c3cdefed23be413066"
+}

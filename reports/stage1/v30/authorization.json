@@ -1,0 +1,16 @@
+{
+  "recorded_date_local": "2026-11-29 Asia/Saigon",
+  "approved_by": "user_in_current_conversation",
+  "scope": "posthoc_format_diagnostic_not_primary_baseline",
+  "user_reply_verbatim": "mình muốn kiểm tra thật kĩ luôn, nên thử chạy lại toàn bộ xem sao nhé, bạn hãy setup giúp mình, prompt thật kĩ sao cho chạy được đúng format mà không bị invalid, cái này có thể là lỗi từ phía bạn mình",
+  "interpretation": "Prepare and execute a separate Gemma EN/VI format diagnostic over the same 1000 reviewed samples, after exact-baseline replication and hardware/format smoke. Preserve frozen baseline and all received evidence; a natural-language prompt cannot guarantee zero invalid outputs.",
+  "max_baseline_replication_cells": 16,
+  "max_new_format_cells": 2000,
+  "languages": ["en", "vi"],
+  "model": "google/gemma-3-4b-it",
+  "model_revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+  "precision": "nf4_bf16",
+  "preprocess": "original_rgb_processor_v1",
+  "changes": ["Stronger, semantically parallel output-format instructions", "max_new_tokens 8 to 32"],
+  "not_authorized_by_this_receipt": ["Replacing frozen primary results", "Changing dataset or ground truth", "Silent dtype/precision/offload/preprocess fallback", "Automatic retries of invalid answers", "Claiming zero invalid before measured evidence", "Blaming a team member without evidence"]
+}

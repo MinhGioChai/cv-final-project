@@ -1,0 +1,7 @@
+{
+  "01_accuracy": "n = 600 / 120 / 120 / 160 per language. Invalid outputs score 0; bars have no individual-accuracy CIs.\nGemma A TallyQA VI: 117/120 invalid. B changes instructions AND token budget (8 to 32); it does not replace A.",
+  "02_paired_accuracy_ci": "Pointwise 95% percentile image-cluster bootstrap: 5,000 resamples, seed 42; all expected pairs, invalid = incorrect.\nNo multiplicity adjustment or equivalence test. These are EN-VI gap CIs, NOT B-A or model-effect CIs.\nGemma A TallyQA gap includes the effect of format failures (VI 117 invalid).",
+  "03_repope_response_bias": "All RePOPE cells valid. A is primary; B is post-hoc. FPR alone does not describe the full answer tendency.\nAll four paired VI-EN FPR CIs include 0; this does not establish equivalence. No cross-model significance claim.",
+  "04_format_and_bias": "Gemma B VSR VI: 114/120 TRUE answers (95%), accuracy 60/120 (50%). All VSR responses are valid.\nBetter format compliance or language agreement does not by itself imply better visual correctness.",
+  "05_repope_fpr_ci": "Pointwise 95% percentile image-cluster bootstrap, 5,000 resamples, seed 42; 306 negative rows / 257 images.\nAll intervals include 0. No equivalence conclusion. A primary; B post-hoc; no B-A or cross-model effect CI."
+}

@@ -1,0 +1,12 @@
+{
+  "main_raw_sha256": "0a904bcdf40e40268c904d0e103ef9c608e3cc9fa7c8b105c40d57856a97a1ea",
+  "main_meta_sha256": "b08af1ea78c630c5954880ebf2dfb9480f2aa06cbcd26967deee959f0e033f1c",
+  "main_summary_sha256": "88f311994913ca0f1544e88e642651ba3d44c795dd6b208430fea20bc4dff978",
+  "smoke_raw_sha256": "2b583ad3a4252ee4718f72101522b5a96c9fe8ff82d84f51a439834692e8bc8e",
+  "cells_csv_sha256": "e42a65b7a3156e7d4b2c7ce34a84efb3b4781ccb658dcc97cff30f3185c900d9",
+  "strict_predictions_validated": 1000,
+  "unique_expected_EN_cell_ids_matched": 1000,
+  "root_backup_matches_clean_execution_clone": true,
+  "clean_code_commit": "01ccfed75bf71764c6ddd0f727c5f145fdd4946c",
+  "scope_not_mixed_with_smoke_or_VI": true
+}

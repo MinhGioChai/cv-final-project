@@ -1,0 +1,19 @@
+{
+  "command": [
+    "C:\\Users\\ADMIN\\cv-final-project\\.venv-infer\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "C:\\Users\\ADMIN\\cv-final-project\\scripts\\run_qwen_condition_b.py",
+    "--execute"
+  ],
+  "cwd": "C:\\Users\\ADMIN\\cv-final-project",
+  "started_at_utc": "2026-11-29T18:21:25.338991+00:00",
+  "exit_code": 0,
+  "detached_supervisor_pid": 34076,
+  "scope": "posthoc_format_diagnostic_not_primary_baseline",
+  "protocol_hash": "a65831391104becd90dab9db396bc7e430b5bb79e8e7bacd60e5ad63f80dcc9f",
+  "config_sha256": "97b7c2ad765bfff1df7edaff6efd2389302e6c6e464f2d0761ce7b10fe27a1ef",
+  "prompt_sha256": "48ac454c295aa78206fb0ffe7f2b68a6e8bbbfe0f764f32cda95a433e4eba9cd",
+  "model_worker_pid": 36356,
+  "ended_at_utc": "2026-11-29T18:47:14.409641+00:00"
+}

@@ -1,0 +1,17 @@
+{
+  "recorded_at_utc": "2026-11-29T18:18:39.486868+00:00",
+  "approved_by": "user_via_attached_task",
+  "user_authorized_full_Qwen_B": true,
+  "attachment_sha256": "ea8e179744a16f71cff291d3b38a904dc9d358bdb7c4b529eed991542a820a58",
+  "attachment_name": "TASK: Execute Qwen Condition B Diagnostic — 2,000 Inference Cells",
+  "scope": "posthoc_format_diagnostic_not_primary_baseline",
+  "max_full_cells": 2000,
+  "separate_smoke_cells": 16,
+  "smoke_invalid_is_legitimate": true,
+  "changes": [
+    "Exact Gemma B task templates",
+    "max_new_tokens 8 to 32"
+  ],
+  "preserve_baseline_and_Gemma_B": true,
+  "automatic_retry_invalid_or_failed": false
+}

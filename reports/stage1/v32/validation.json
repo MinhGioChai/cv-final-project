@@ -1,0 +1,183 @@
+{
+  "Qwen_B_complete": true,
+  "full": {
+    "expected": 2000,
+    "recorded": 2000,
+    "unique_cell_ids": 2000,
+    "total_attempts": 2000,
+    "valid": 2000,
+    "invalid": 0,
+    "failed": 0,
+    "missing": 0,
+    "per_language": {
+      "en": {
+        "expected": 1000,
+        "recorded": 1000,
+        "valid": 1000,
+        "invalid": 0,
+        "failed": 0
+      },
+      "vi": {
+        "expected": 1000,
+        "recorded": 1000,
+        "valid": 1000,
+        "invalid": 0,
+        "failed": 0
+      }
+    },
+    "per_task_language": {
+      "en:object_existence": {
+        "expected": 600,
+        "recorded": 600,
+        "valid": 600,
+        "invalid": 0,
+        "failed": 0
+      },
+      "en:spatial": {
+        "expected": 120,
+        "recorded": 120,
+        "valid": 120,
+        "invalid": 0,
+        "failed": 0
+      },
+      "en:counting": {
+        "expected": 120,
+        "recorded": 120,
+        "valid": 120,
+        "invalid": 0,
+        "failed": 0
+      },
+      "en:fine_grained": {
+        "expected": 160,
+        "recorded": 160,
+        "valid": 160,
+        "invalid": 0,
+        "failed": 0
+      },
+      "vi:object_existence": {
+        "expected": 600,
+        "recorded": 600,
+        "valid": 600,
+        "invalid": 0,
+        "failed": 0
+      },
+      "vi:spatial": {
+        "expected": 120,
+        "recorded": 120,
+        "valid": 120,
+        "invalid": 0,
+        "failed": 0
+      },
+      "vi:counting": {
+        "expected": 120,
+        "recorded": 120,
+        "valid": 120,
+        "invalid": 0,
+        "failed": 0
+      },
+      "vi:fine_grained": {
+        "expected": 160,
+        "recorded": 160,
+        "valid": 160,
+        "invalid": 0,
+        "failed": 0
+      }
+    }
+  },
+  "smoke": {
+    "expected": 16,
+    "recorded": 16,
+    "unique_cell_ids": 16,
+    "total_attempts": 16,
+    "valid": 16,
+    "invalid": 0,
+    "failed": 0,
+    "missing": 0,
+    "per_language": {
+      "en": {
+        "expected": 8,
+        "recorded": 8,
+        "valid": 8,
+        "invalid": 0,
+        "failed": 0
+      },
+      "vi": {
+        "expected": 8,
+        "recorded": 8,
+        "valid": 8,
+        "invalid": 0,
+        "failed": 0
+      }
+    },
+    "per_task_language": {
+      "en:object_existence": {
+        "expected": 2,
+        "recorded": 2,
+        "valid": 2,
+        "invalid": 0,
+        "failed": 0
+      },
+      "en:spatial": {
+        "expected": 2,
+        "recorded": 2,
+        "valid": 2,
+        "invalid": 0,
+        "failed": 0
+      },
+      "en:counting": {
+        "expected": 2,
+        "recorded": 2,
+        "valid": 2,
+        "invalid": 0,
+        "failed": 0
+      },
+      "en:fine_grained": {
+        "expected": 2,
+        "recorded": 2,
+        "valid": 2,
+        "invalid": 0,
+        "failed": 0
+      },
+      "vi:object_existence": {
+        "expected": 2,
+        "recorded": 2,
+        "valid": 2,
+        "invalid": 0,
+        "failed": 0
+      },
+      "vi:spatial": {
+        "expected": 2,
+        "recorded": 2,
+        "valid": 2,
+        "invalid": 0,
+        "failed": 0
+      },
+      "vi:counting": {
+        "expected": 2,
+        "recorded": 2,
+        "valid": 2,
+        "invalid": 0,
+        "failed": 0
+      },
+      "vi:fine_grained": {
+        "expected": 2,
+        "recorded": 2,
+        "valid": 2,
+        "invalid": 0,
+        "failed": 0
+      }
+    }
+  },
+  "unique_full_sample_language_cells": 2000,
+  "full_1000_EN_1000_VI": true,
+  "protected_files_unchanged": 1681,
+  "protocol_hash": "a65831391104becd90dab9db396bc7e430b5bb79e8e7bacd60e5ad63f80dcc9f",
+  "config_sha256": "97b7c2ad765bfff1df7edaff6efd2389302e6c6e464f2d0761ce7b10fe27a1ef",
+  "prompt_sha256": "48ac454c295aa78206fb0ffe7f2b68a6e8bbbfe0f764f32cda95a433e4eba9cd",
+  "GPU": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "producer_exit_code": 0,
+  "export_directory": "results/analysis/conditions_ab_v1/20261129T184726_538679Z",
+  "invalid_cases_preserved": true,
+  "strict_parser_unchanged": true,
+  "model_calls_for_analysis": 0
+}

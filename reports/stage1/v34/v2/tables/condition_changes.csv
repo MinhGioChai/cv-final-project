@@ -1,0 +1,17 @@
+﻿model,dataset,language,expected,recorded,missing,valid,invalid,failed,correct_all_expected,accuracy_all_expected,paired_valid,parsed_flips_both_valid,old_invalid_new_valid,old_valid_new_invalid,old_strict_correct_new_not_correct,old_strict_not_correct_new_correct
+qwen,repope,en,600,600,0,600,0,0,543,0.905,600,21,0,0,13,8
+qwen,repope,vi,600,600,0,600,0,0,492,0.82,600,30,0,0,14,16
+qwen,vsr,en,120,120,0,120,0,0,92,0.7666666666666667,120,8,0,0,5,3
+qwen,vsr,vi,120,120,0,120,0,0,84,0.7,120,11,0,0,5,6
+qwen,tallyqa,en,120,120,0,120,0,0,95,0.7916666666666666,120,12,0,0,5,3
+qwen,tallyqa,vi,120,120,0,120,0,0,90,0.75,113,14,7,0,6,10
+qwen,oxford_pet,en,160,160,0,160,0,0,138,0.8625,160,5,0,0,1,4
+qwen,oxford_pet,vi,160,160,0,160,0,0,134,0.8375,160,6,0,0,2,3
+gemma,repope,en,600,600,0,600,0,0,528,0.88,600,26,0,0,19,7
+gemma,repope,vi,600,600,0,600,0,0,519,0.865,600,42,0,0,28,14
+gemma,vsr,en,120,120,0,120,0,0,70,0.5833333333333334,120,16,0,0,11,5
+gemma,vsr,vi,120,120,0,120,0,0,60,0.5,120,26,0,0,17,9
+gemma,tallyqa,en,120,120,0,120,0,0,62,0.5166666666666667,100,16,20,0,4,12
+gemma,tallyqa,vi,120,120,0,120,0,0,65,0.5416666666666666,3,1,117,0,0,64
+gemma,oxford_pet,en,160,160,0,160,0,0,146,0.9125,158,3,2,0,1,2
+gemma,oxford_pet,vi,160,160,0,160,0,0,138,0.8625,160,10,0,0,2,4

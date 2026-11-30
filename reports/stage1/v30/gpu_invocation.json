@@ -1,0 +1,17 @@
+{
+  "started_at_utc": "2026-11-29T12:08:44.651295+00:00",
+  "command": [
+    "C:\\Users\\ADMIN\\cv-final-project\\.venv-infer\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "scripts/run_gemma_format_check.py",
+    "--execute"
+  ],
+  "cwd": "C:\\Users\\ADMIN\\cv-final-project",
+  "scope": "posthoc_format_diagnostic_not_primary_baseline",
+  "planned_baseline_replication": 16,
+  "planned_new_format": 2000,
+  "exit_code": 0,
+  "pid": 29028,
+  "ended_at_utc": "2026-11-29T17:18:45.462007+00:00"
+}

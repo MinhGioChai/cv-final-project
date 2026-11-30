@@ -1,0 +1,25 @@
+{
+  "Qwen_VI_complete": true,
+  "real_smoke_cells": 8,
+  "real_main_cells": 1000,
+  "measured_new_generation_calls": 1008,
+  "valid": 993,
+  "invalid": 7,
+  "failed": 0,
+  "missing": 0,
+  "unique_expected_cell_ids": 1000,
+  "strict_schema_validated": 1000,
+  "protected_files_unchanged": 1657,
+  "original_EN_raw_unchanged": true,
+  "frozen_core_changes": false,
+  "smoke_main_consistency": {
+    "shared_cells": 8,
+    "raw_changes": 0,
+    "parsed_changes": 0
+  },
+  "storage_recoveries": 0,
+  "main_raw_sha256": "a6358f45e5e9a3c7daf1cad49d78ccaea009a3270e2c59d4540dd88dcb741f64",
+  "smoke_raw_sha256": "c3fb767f228174bc2945b1ff02fd15106abe69f48be7807597a72895b65d29b2",
+  "cpu_tests_passed_this_session": 22,
+  "formal_CI_or_complete_paired_research_finished": false
+}
