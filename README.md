@@ -1,5 +1,11 @@
 # Benchmark VLM Anh Việt
 
+**Cần raw results để phân tích?** Nhận ZIP nội bộ theo
+[hướng dẫn results handoff](docs/research/RESULTS_HANDOFF_V1.md).
+Các JSONL không được push lên GitHub public. Bổ sung
+[Qwen object-level FPR/FNR](reports/stage1/v39/tables/qwen_object_prompt.csv)
+để đọc số liệu theo loại vật mà không cần raw.
+
 **02/12: Đã bổ sung phân tích text-only và 48 confidence intervals.**
 [Kết quả thật 2.880 cells](reports/stage1/v41/completion.md),
 [CI và phương pháp](reports/stage1/v44/completion.md),

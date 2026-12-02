@@ -1,5 +1,9 @@
 # Mục lục báo cáo và bằng chứng
 
+**Results handoff02/12:** [gói raw nội bộ đã kiểm](stage1/v48/completion.md),
+[cách nhận/giải nén](../docs/research/RESULTS_HANDOFF_V1.md),
+[Qwen object-level rates](stage1/v39/tables/qwen_object_prompt.csv).
+
 **Release02/12:** [kết quả mới và cách tái lập](releases/2026-12-02/README.md),
 [text-only2.880cells](stage1/v41/completion.md), [48CI](stage1/v44/completion.md),
 [Word kết quả6trang](research_summary/EN_VI_VLM_Text_Only_Results_Addendum_v1.docx),

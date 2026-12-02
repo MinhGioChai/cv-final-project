@@ -1,0 +1,74 @@
+{
+  "zip": "exports/result_handoff_2026-12-02/EN_VI_VLM_Results_For_Analysis_v1.zip",
+  "zip_sha256": "9614c9682c896e36fe9b71d72e747288d81d14285419d53f769f450144c8e969",
+  "bytes": 4757249,
+  "original_source_files": 52,
+  "archive_entries": 55,
+  "total_raw_records": 8896,
+  "scored_cells_supplied": 8880,
+  "excluded_gemma_baseline_replication": 16,
+  "all_source_checksums_unchanged": true,
+  "credential_pattern_findings": 0,
+  "no_images_weights_or_review_submissions": true,
+  "run_counts": [
+    {
+      "path": "results/diagnostics/gemma_format_check_v1/gemma.jsonl",
+      "records": 2016,
+      "valid": 2013,
+      "invalid": 3,
+      "phases": {
+        "baseline_replication": 16,
+        "format_smoke": 16,
+        "format_full_remaining": 1984
+      }
+    },
+    {
+      "path": "results/diagnostics/qwen_condition_b_v1/full/qwen.jsonl",
+      "records": 2000,
+      "valid": 2000,
+      "invalid": 0,
+      "phases": {
+        "full": 2000
+      }
+    },
+    {
+      "path": "results/diagnostics/text_only_v1/full/gemma.jsonl",
+      "records": 1440,
+      "valid": 1440,
+      "invalid": 0,
+      "phases": {
+        "full": 1440
+      }
+    },
+    {
+      "path": "results/diagnostics/text_only_v1/full/qwen.jsonl",
+      "records": 1440,
+      "valid": 1440,
+      "invalid": 0,
+      "phases": {
+        "full": 1440
+      }
+    },
+    {
+      "path": "results/main/local/tv1_qwen_en_main_v2/qwen_en.jsonl",
+      "records": 1000,
+      "valid": 1000,
+      "invalid": 0,
+      "phases": {
+        "main": 1000
+      }
+    },
+    {
+      "path": "results/main/local/tv2_qwen_vi_main_v2/qwen_vi.jsonl",
+      "records": 1000,
+      "valid": 993,
+      "invalid": 7,
+      "phases": {
+        "main": 1000
+      }
+    }
+  ],
+  "new_model_calls": 0,
+  "new_bootstrap_runs": 0,
+  "actual_extract_and_standalone_verifier_passed": true
+}

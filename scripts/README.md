@@ -1,5 +1,10 @@
 # Các nhóm script
 
+`package_results_handoff.py` gói riêng các raw results được yêu cầu cùng
+metadata/saved analyses vào ZIP ignored trong exports/, không gọi GPU và không
+ghi đè ZIP cũ. Nhận/gửi ZIP qua kênh nội bộ; không push JSONL lên publicGitHub.
+[Đường dẫn, checksum và cách giải nén](../docs/research/RESULTS_HANDOFF_V1.md).
+
 `analyze_extensions.py` phân tích 8.000 outputs đã lưu bằng final adjudicated
 manifest; `render_extension_figures.py` vẽ ba biểu đồ từ các bảng này.
 [Lệnh, mẫu số và giới hạn](../docs/research/ANALYSIS_EXTENSIONS_V1.md).

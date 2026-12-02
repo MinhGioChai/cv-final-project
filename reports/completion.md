@@ -1,12 +1,32 @@
 # Completion — trạng thái và context hiện tại
 
-**v80 · 02/12/2026 (Asia/Saigon).** Latest:
-[GitHub update và kiểm chứng](stage1/v47/completion.md).
+**v81 · 02/12/2026 (Asia/Saigon).** Latest:
+[Gói raw results nội bộ đúng danh sách của teammate](stage1/v48/completion.md).
 Scope/gates: [Protocol V3](../docs/research/RESEARCH_PROTOCOL_V3.md),
 [Implementation Plan V3](../docs/research/IMPLEMENTATION_PLAN_V3.md).
 Các mốc cũ trong protocol/plan/stage reports là lịch sử; trạng thái mới ở đây.
 Codex handoff giữ local-only; không cần trong public clone. Historyv1–v21 ở
 completion_history.md; toàn journal công khai trước phiên này giữ nguyên bytes.
+
+
+## Results handoff theo danh sách mới
+
+Người dùng gửi ảnh yêu cầu giữ raw JSONL ngoài publicGitHub. Phiên bị ngắt
+trước đó chỉ inventory/fetch, chưa publish raw hoặc đổi ignore. Đã tạo ZIP
+nội bộ exports/result_handoff_2026-12-02/EN_VI_VLM_Results_For_Analysis_v1.zip,
+4.757.249bytes (~4,8MB), SHA9614c968…;52sourcefiles+3handofffiles. Giữ đúng
+results/ và reports/ paths; đã giải nén thật và verifier52SHA đạt. Có6rawJSONL:
+QwenAEN/VI,QwenB,GemmaB,text-onlyQwen/Gemma, cùng metadata/savedanalyses.
+8.896records gồm8.880scored và16Gemmabaseline_replication tách riêng. GemmaA,
+ảnh,manifest,weights người nhận đã có nên không gói. Không gộp32textsmoke.
+6targetedtests pass0.41s; raw/ZIP đều ignored, không .gitignore changes.
+Chỉ helper/hướng dẫn/receipt và bảng Qwenobject FPR/FNR288aggregate rows được
+bổ sung public. Đã đối chiếu600samples/group vàFN42/97(A),46/94(B). Đây là
+số liệu mô tả đã có, không phải causal wording/matched-image hoặc CI mới.
+Tiếp: gửi ZIP qua Drive/Zalo/kênh nội bộ; teammate verify rồi copy paths vào
+projectroot, dừng nếu file đích khác SHA. Không push ZIP/raw lên publicGitHub.
+[Hướng dẫn](../docs/research/RESULTS_HANDOFF_V1.md).
+
 
 ## Kết quả và vai trò các điều kiện
 
@@ -914,3 +934,12 @@ Bổ sung source/CPUtests theo commit riêng, fulltext-only aggregates,48CIs,
 raw/ảnh/reviews/privateapprovals/fullIEEEWord, rootWIP và frozeninputs ở máy.
 Aprimary/Bposthoc không đổi; không inference/bootstrap mới trong phiên push.
 [Release và bằng chứng](releases/2026-12-02/README.md).
+
+
+### v81 — 02/12/2026: Gói raw results riêng theo danh sách teammate
+
+Tạo ZIPignored4,8MB/52source+3handofffiles, giữ byte/path và metadata, phân
+biệt8.880scored/16replication. Extract/verifier52SHA đạt;6targetedtests pass
+0.41s, CLIhelp/ignorechecks đạt. Không inference/bootstrap/sourceoverwrite.
+Public chỉ bổ sung helper/docs/receipt và288Qwenobjectaggregate rows; không
+push raw,ZIP,ảnh hoặcweights. [Biên bản](stage1/v48/completion.md).
