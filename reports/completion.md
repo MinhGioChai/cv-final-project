@@ -1,7 +1,7 @@
 # Completion — trạng thái và context hiện tại
 
 **v80 · 02/12/2026 (Asia/Saigon).** Latest:
-[Release02/12: source, text-only, CI và Word bổ sung](releases/2026-12-02/README.md).
+[GitHub update và kiểm chứng](stage1/v47/completion.md).
 Scope/gates: [Protocol V3](../docs/research/RESEARCH_PROTOCOL_V3.md),
 [Implementation Plan V3](../docs/research/IMPLEMENTATION_PLAN_V3.md).
 Các mốc cũ trong protocol/plan/stage reports là lịch sử; trạng thái mới ở đây.
@@ -62,6 +62,9 @@ M1/M2DONE; M3historicalGemma13/16valid giữ deviation, không hồi tốpass. P
 cả hai model đã hoàn tất; không còn Gemmapilotpending. Tiếp: ghép report, điền
 bìa/tác giả, teamreview, slides/rehearsal. Không cần thêm inference cho phạm vi này.
 
+
+Ba contentcommits2b2f356/04b3aa9/7d027f0 đãpush riêng và GitHubActions đều
+completed/success. [Receipt](releases/2026-12-02/push_receipt.json).
 ## Nhật ký phiên bản mới
 
 ### v22 — 20/11/2026: Rút gọn để đưa nhóm lên GitHub

@@ -1,0 +1,43 @@
+{
+  "observed_at_utc": "2026-12-02T04:02:58.866042+00:00",
+  "repository": "https://github.com/MinhGioChai/cv-final-project",
+  "branch": "main",
+  "base": "e719a345832872e188ce34c18ccabb366b0f8ce1",
+  "published_content_head": "7d027f01e66fd6534b03f9b27a4fff688b356ea1",
+  "commits_pushed_individually": [
+    {
+      "sha": "2b2f35616f7d08635bbff2526f581d7a37c0e143",
+      "subject": "feat(diagnostics): add guarded EN-VI text-only evaluation and saved-output analyses"
+    },
+    {
+      "sha": "04b3aa9ed8d83d3f9ee38fcbba72b66ad123608a",
+      "subject": "feat(statistics): add paired image-cluster confidence intervals for modality diagnostics"
+    },
+    {
+      "sha": "7d027f01e66fd6534b03f9b27a4fff688b356ea1",
+      "subject": "docs(results): publish text-only evidence, paired CIs and English report supplements"
+    }
+  ],
+  "remote_main_verified": true,
+  "verification_method": "Git push acknowledgements plus GitHub public main-ref and Actions APIs",
+  "content_workflows": [
+    {
+      "sha": "2b2f35616f7d08635bbff2526f581d7a37c0e143",
+      "conclusion": "success",
+      "url": "https://github.com/MinhGioChai/cv-final-project/actions/runs/46806120453"
+    },
+    {
+      "sha": "04b3aa9ed8d83d3f9ee38fcbba72b66ad123608a",
+      "conclusion": "success",
+      "url": "https://github.com/MinhGioChai/cv-final-project/actions/runs/46806154067"
+    },
+    {
+      "sha": "7d027f01e66fd6534b03f9b27a4fff688b356ea1",
+      "conclusion": "success",
+      "url": "https://github.com/MinhGioChai/cv-final-project/actions/runs/46806630348"
+    }
+  ],
+  "new_model_calls": 0,
+  "new_bootstrap_runs": 0,
+  "metadata_followup": "This receipt is committed after the three published content commits; its own future commit ID is not embedded."
+}

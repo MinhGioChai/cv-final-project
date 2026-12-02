@@ -370,7 +370,10 @@
   "original_private_artifacts_unchanged": 19,
   "original_root_worktree_head_unchanged": true,
   "preexisting_root_WIP_preserved": true,
-  "root_documentation_updates": [],
+  "root_documentation_updates": [
+    "README.md",
+    "reports/completion.md"
+  ],
   "source_fingerprint_note": "Historical experiment receipts remain unchanged; source/provenance files needed for full replay are private as documented.",
   "tests_note": "Public-data-only tests run; five integration tests explicitly skipped for absent private saved analysis. Synthetic fixtures test mechanics only, not empirical findings."
 }
