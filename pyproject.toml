@@ -16,6 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=9,<10"]
+analysis = ["numpy==2.2.6"]
 
 [project.scripts]
 vlmbench = "vlmbench.cli:main"

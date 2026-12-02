@@ -1,0 +1,13 @@
+{
+  "schema_version": "text_only_diagnostic_config_v1",
+  "scope": "posthoc_text_only_repope_vsr_v1",
+  "baseline_root": "exports/qwen_en_runtime_v2",
+  "baseline_config": "configs/baseline_v3_team_final_v2.yaml",
+  "baseline_protocol_hash": "37227b8862f04b3ec050e47472de679bf38ec7a6751c61edc81ed08c0e01d546",
+  "manifest_sha256": "15a4e887599a43c22e5417a45fca0fd214b7af5c466c06f77d5e3cd9dd8a8400",
+  "prompts": "configs/prompts_gemma_format_check_v1.yaml",
+  "prompts_sha256": "48ac454c295aa78206fb0ffe7f2b68a6e8bbbfe0f764f32cda95a433e4eba9cd",
+  "datasets": ["vsr"],
+  "max_new_tokens": 32,
+  "output": "results/diagnostics/text_only_vsr_v1"
+}
