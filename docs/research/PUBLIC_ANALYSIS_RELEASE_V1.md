@@ -1,5 +1,10 @@
 # Public analysis release ngày 30 tháng 11 năm 2026
 
+**Cập nhật02/12:** xem [release mới](../../reports/releases/2026-12-02/README.md)
+cho CPU extensions, full text-only2.880cells,48CIs và hai Word supplements.
+B là trọng tâm trình bày nhưng vẫn post-hoc; A giữ primary frozen. Hướng dẫn
+bên dưới giữ phạm vi đợt công bố30/11;24CI cũ không bị thay thế hoặc ghi đè.
+
 Release gồm các commit riêng cho source prerequisites/freeze v2, diagnostic
 helpers, analysis/CI, bảng/hình tổng hợp và Word public. Không dùng `git add .`
 trên worktree nghiên cứu đang có WIP. Main config/GT/QA/raw không bị sửa bởi

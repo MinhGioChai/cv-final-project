@@ -1,0 +1,5 @@
+﻿dataset,reference,expected,correct,accuracy,interpretation
+repope,always NO,600,306,0.51,"Descriptive selected-frame reference; random accuracy is an expectation, not measured generations."
+vsr,always TRUE,120,60,0.5,"Descriptive selected-frame reference; random accuracy is an expectation, not measured generations."
+tallyqa,always 1,120,55,0.4583333333333333,"Descriptive selected-frame reference; random accuracy is an expectation, not measured generations."
+oxford_pet,"uniform random expected, eight classes",160,,0.125,"Descriptive selected-frame reference; random accuracy is an expectation, not measured generations."

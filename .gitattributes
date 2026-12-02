@@ -21,6 +21,8 @@
 data/** -text
 configs/** -text
 reports/** -text whitespace=cr-at-eol
+# Preserve Matplotlib SVG bytes; multiline path data contain intentional spaces.
+reports/stage1/v39/figures/*.svg -text whitespace=cr-at-eol,-blank-at-eol
 # Source Markdown keeps intentional two-space hard breaks and original CRLF.
 docs/archive/** -text whitespace=cr-at-eol,-blank-at-eol
 docs/handoffs/** -text whitespace=cr-at-eol,-blank-at-eol

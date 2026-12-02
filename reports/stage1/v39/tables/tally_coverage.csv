@@ -1,0 +1,17 @@
+﻿model,condition,scope,language,expected,valid,invalid,failed,missing,correct,exact_match,coverage,mae_valid,mae_denominator,interpretation
+qwen,A,full120,en,120,120,0,0,0,97,0.8083333333333333,1.0,0.38333333333333336,120,descriptive; MAE is conditional on valid responses
+qwen,A,full120,vi,120,113,7,0,0,86,0.7166666666666667,0.9416666666666667,0.35398230088495575,113,descriptive; MAE is conditional on valid responses
+qwen,A,unrewritten117,en,117,117,0,0,0,95,0.811965811965812,1.0,0.38461538461538464,117,descriptive; MAE is conditional on valid responses
+qwen,A,unrewritten117,vi,117,110,7,0,0,84,0.717948717948718,0.9401709401709402,0.35454545454545455,110,descriptive; MAE is conditional on valid responses
+qwen,B,full120,en,120,120,0,0,0,95,0.7916666666666666,1.0,0.4166666666666667,120,descriptive; MAE is conditional on valid responses
+qwen,B,full120,vi,120,120,0,0,0,90,0.75,1.0,0.45,120,descriptive; MAE is conditional on valid responses
+qwen,B,unrewritten117,en,117,117,0,0,0,93,0.7948717948717948,1.0,0.4188034188034188,117,descriptive; MAE is conditional on valid responses
+qwen,B,unrewritten117,vi,117,117,0,0,0,88,0.7521367521367521,1.0,0.452991452991453,117,descriptive; MAE is conditional on valid responses
+gemma,A,full120,en,120,100,20,0,0,54,0.45,0.8333333333333334,0.66,100,descriptive; MAE is conditional on valid responses
+gemma,A,full120,vi,120,3,117,0,0,1,0.008333333333333333,0.025,1.0,3,descriptive; MAE is conditional on valid responses
+gemma,A,unrewritten117,en,117,97,20,0,0,52,0.4444444444444444,0.8290598290598291,0.6701030927835051,97,descriptive; MAE is conditional on valid responses
+gemma,A,unrewritten117,vi,117,3,114,0,0,1,0.008547008547008548,0.02564102564102564,1.0,3,descriptive; MAE is conditional on valid responses
+gemma,B,full120,en,120,120,0,0,0,62,0.5166666666666667,1.0,0.85,120,descriptive; MAE is conditional on valid responses
+gemma,B,full120,vi,120,120,0,0,0,65,0.5416666666666666,1.0,1.1416666666666666,120,descriptive; MAE is conditional on valid responses
+gemma,B,unrewritten117,en,117,117,0,0,0,62,0.5299145299145299,1.0,0.8461538461538461,117,descriptive; MAE is conditional on valid responses
+gemma,B,unrewritten117,vi,117,117,0,0,0,64,0.5470085470085471,1.0,1.1538461538461537,117,descriptive; MAE is conditional on valid responses

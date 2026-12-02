@@ -1,75 +1,66 @@
 # Completion — trạng thái và context hiện tại
 
-**v65 · 01/12/2026 (Asia/Saigon).** Latest: [English research report và local handoff](stage1/v37/completion.md).
-Đọc [Protocol V3](../docs/research/RESEARCH_PROTOCOL_V3.md) và
-[Implementation Plan V3](../docs/research/IMPLEMENTATION_PLAN_V3.md) cho scope/gates;
-trạng thái mới nhất ở đây. Codex handoff V3/V4.2 đã được gỡ khỏi cây Git hiện tại
-theo yêu cầu người dùng; bản sao nguyên bytes ở `exports/local_context/handoffs/`.
-History v1–v21 ở `completion_history.md`; mọi byte journal v22–v64 giữ bên dưới.
+**v80 · 02/12/2026 (Asia/Saigon).** Latest:
+[Release02/12: source, text-only, CI và Word bổ sung](releases/2026-12-02/README.md).
+Scope/gates: [Protocol V3](../docs/research/RESEARCH_PROTOCOL_V3.md),
+[Implementation Plan V3](../docs/research/IMPLEMENTATION_PLAN_V3.md).
+Các mốc cũ trong protocol/plan/stage reports là lịch sử; trạng thái mới ở đây.
+Codex handoff giữ local-only; không cần trong public clone. Historyv1–v21 ở
+completion_history.md; toàn journal công khai trước phiên này giữ nguyên bytes.
 
-## Research report tiếng Anh theo outline V2
+## Kết quả và vai trò các điều kiện
 
-Đã viết `exports/EN_VI_VLM_Research_Report_English_v1.docx`: **33 trang, 22 trang
-nội dung chính** (trang2–23), abstract224words, 11sections, references12nguồn
-primary/official và appendicesA–F. 26tables,1CIplot,4maincases+1supplementaryphoto,
-16exactprompts,24CIs. Người dùng tự làm bìa, không tạo tên/MSSV/trường/giảng viên.
-Bản đầy đủ chứa ảnh/raw nên **giữ local**, chưa push Word này lên publicGitHub.
-SHA-256: `d9e8ed5dee15d811408021e130cd2522a7edb2dd15630eafda4e058236981ad9`.
+- Main1.000pairedsamples/783images. A4.000primary frozen, B4.000post-hoc;
+  A3.854valid/146invalid, B4.000valid; cả hai0failed/missing.
+- Theo quyết định nhóm, B dẫn phần performance/response bias/subgroups/failure
+  cases, nhưng không trở thành preregistered primary. Methods giới thiệu A rồi
+  lý do B; không quy A→B chỉ cho prompt vì instruction và8→32tokens cùng đổi.
+- ImageOptionB sourceRGB→processor khác outputConditionB. Model pins/NF4/dtype
+  và các cặp ảnh/GT giữ nguyên. Không training hoặc RQ3/RQ4 mới.
+- [CPU extensions](stage1/v39/index.html): binaryJ/BA/d′/c, RePOPEsubgroups,
+  excluding-person496rows và Tally117complexity59simple/58complex.
+  QwenB person104rows/84positive cóFN5EN/25VI. Đây là object/prompt sensitivity,
+  không causal vision-encoder conclusion.
+- [Text-only full](stage1/v41/completion.md):2.880actualgenerationcells,
+  2.880valid/0invalid/failed/missing/OOM;32smoke riêng. Không dedup/reuse.
+  Qwen EN RePOPE luônNO: FPR0/FNR100/BA50%. Repeated prompts không độc lập.
+- [48CI mới](stage1/v44/completion.md):5.000pairedimage-cluster resamples/seed42;
+  bốn I_BA thêm Bonferroni98.75%,44contrast khác pointwise95%. ChỉQwenRePOPE
+  I_BA không chứa0 cả hai thủ tục; adjustedbounds[−13.77,−6.92]pp. Không p-value,
+  equivalence hoặc causalclaim. [24CI gốc](stage1/v33/completion.md) giữ nguyên.
 
-Đã đối chiếu RelatedWork/architecture với POPE,RePOPE,CLAIM,counterfactual
-object-removal,VSR,TallyQA,Pet,Qwen,Gemma,QLoRA,Efron và HFofficialdocs.
-Đóng góp là controlled empirical benchmark, không claim first multilingual
-hallucination hoặc causal attention mechanism. A giữ frozenprimary8tokens;
-B strongerinstruction+32tokens là posthoc, nhấn mạnh completecoverage nhưng
-không thay A hoặc tách causal prompt/budget. Tally117 chỉ loại3rewrittenQA,
-giữ5labelcorrections. Pet giữ sourcebreed-label exception; A/Breview sequential.
+## Báo cáo và semantic audit
 
-Bundled renderer thiếu soffice; đã dùng WordCOMhidden/read-only→PDF→PNG và
-xem đủ33trang. Kiểm32accuracyvalues/24CIrows/16templates/40caserawoutputs đạt;
-950protectedfiles nguyênSHA. Khôngmodelcalls/bootstrap/unit-test rerun mới.
-632CPUtests là lượt30/11, không ghi lại thành test mới. Builder/verification/render
-nội bộ ở `reports/maintenance/2026-12-01/english_report_v1/`.
+Hai Word bổ sung công khai, nguyên bytes của bản đã render/kiểm:
+[text-only6trang](research_summary/EN_VI_VLM_Text_Only_Results_Addendum_v1.docx),
+[CI4trang](research_summary/EN_VI_VLM_Text_Only_CI_Report_v1.docx).
+Bản IEEEv3 local24trang có ảnh/raw, không publish. Ba Word chưa được ghép;
+người tổng hợp cần thay pending/no-CI statements bằng trạng thái mới và giữ
+Aprimary/Bposthoc. [Mạch15phút và số B](stage1/v46/completion.md).
 
-## Inference đã hoàn tất và gates giữ nguyên
+Audit9cặp/269samples: người dùng báo bản thân và một teammate đã chấp nhận cả9;
+không có separate signed records hoặc xác minh independence. Giữ lưu ý wording
+pottedplant/skis và lỗi grammar nguồn. [Biên bản có giới hạn](stage1/v43/completion.md).
+Không mô tả thành blind validation mới của toàn bộ1.000mẫu.
 
-- 1.000pairedsamples/783images; M1DONE, M2DONE. Manifest final
-  `data/main/adjudicated_confirmed_v1/main_reviewed.csv`, SHA
-  `15a4e887599a43c22e5417a45fca0fd214b7af5c466c06f77d5e3cd9dd8a8400`.
-- 8.000experimentalcells =A4.000+B4.000; 7.854valid/146invalid,0failed/missing.
-  A3.854valid, B4.000valid. Không gộp extrasmoke/Gemmabaseline_replication.
-- Qwen NF4FP16, Gemma NF4BF16; modelpins/processor/GT giữ nguyên trong model.
-  Image OptionB sourceRGB→processor không phải output ConditionB.
-- M3 không tự đánh all-validpass: historicalGemmasmoke13/16valid; giữ deviation
-  dù fulloutputs đã đủ. RePOPE-onlyimage240cells không thay four-task M3.
-- Pilot cả hai models đã hoàn tất với bằng chứng thật; không còn Gemmapilotpending.
-- 24pairedVI−ENCI,5.000resamples/seed42,95percentile,imageclusters,pointwise;
-  cả4ΔFPRCI chứa0 không chứng minh equivalence. Chưa directB−A/model-effectCI.
-  Không inference lại, thêmRQ3/RQ4/training hoặc tự sửa protocol/freeze.
+## Kiểm chứng và ranh giới công bố
 
-## Artifacts và Git boundaries
+Bản worktree công bố đã kiểm mới:670CPUtests passed/5private-data skips,
+64.00s; không GPU. Replayed5figures từ32aggregate rows/24savedCIs, khôngbootstrap.
+Credential-pattern/file audit đạt. Evidence ở reports/releases/2026-12-02/.
+44targetedtests và interval-verifier ởv44 là bằng chứng lịch sử, không test mới
+của phiên push. NumPy2.2.6 có optionalanalysisextra; không cần GPU libraries.
 
-Pointmetrics: `results/analysis/conditions_ab_v1/latest.json`; CI:
-`results/analysis/condition_ci_v1/`; [publicfigures/tablesv34](stage1/v34/v2/index.html).
-Privatecasebook `results/report_assets/v2/index.html` có21samples/168outputs,
-purposefulselection, không phải 1.000sampleinteractiveexplorer/humanvalidatedtaxonomy.
-Giữ privateWord VN27trang nguyênSHA và [Wordpublicđợttrước](research_summary/Tong_hop_nghien_cuu_VLM_EN_VI_public_v1.docx).
-[Publicreleasev36](stage1/v36/completion.md) và [reproductionguide](../docs/research/PUBLIC_ANALYSIS_RELEASE_V1.md).
+Source, aggregateCSV/figures, hashes, methods và hai Word tổng hợp được publish.
+Không thêm ảnh dataset, per-cellraw, reviewJSON, approvalmessages, weights/token,
+privateZIP hoặc fullIEEEWord. Chạy lại từraw cần privateinputs đúnghash; public
+clone không giả làm fullrawreproduction. [Hướng dẫn](releases/2026-12-02/README.md).
+Root nghiên cứu giữ nguyên work/main-qwen-en/HEAD01ccfed vàWIP; publication dùng
+worktree riêng. Không reset/pull root hoặc đổi frozenconfigs/GT/reviews/CI/raw.
 
-Runtime pin `01ccfed75bf71764c6ddd0f727c5f145fdd4946c` giữ nguyên; không chép
-source cũ từ masterZIP lên pinnedclone. Root vẫn `work/main-qwen-en` với WIP:
-khôngreset/pull/stageall. Publication qua worktree riêng `exports/publication_analysis_v1`.
-Handoff removal đã push commit `aa393f3`; giữ historicalGitcommits, khôngrewritehistory.
-Ba handoffdocs hiện ignored/untracked và còn trên máy; public AGENTS dùng
-Protocol/Plan, local Codex có thể đọc backupV3 khi có. Frozenconfigs/raw/review/images
-và sourcepin không sửa. Team handoff runtime/scripts vẫn giữ.
-
-## Bước tiếp theo cụ thể
-
-Nhóm đọc Word tiếng Anh, kiểm diễn giải/cases/citations và bổ sung trang bìa,
-thông tin tác giả/môn học theo xác nhận người dùng; làm slides/rehearsal trước03/12/2026.
-Report đã viết, chưa tuyên bố nhóm/giảng viên đã duyệt hoặc slides đã xong.
-Không cần modelruns mới cho nội dung hiện tại. Nếu muốn công bố Word tiếng Anh,
-chuẩn bị bản public bỏ datasetphotos/per-sampleraw theo boundary trước đó.
+M1/M2DONE; M3historicalGemma13/16valid giữ deviation, không hồi tốpass. Pilots
+cả hai model đã hoàn tất; không còn Gemmapilotpending. Tiếp: ghép report, điền
+bìa/tác giả, teamreview, slides/rehearsal. Không cần thêm inference cho phạm vi này.
 
 ## Nhật ký phiên bản mới
 
@@ -910,3 +901,13 @@ giữ verifiedlocalbackups/ignoredoriginals. Activepubliclinks/AGENTS dùngProto
 khôngrewritehistory hoặc xóa teamhandoffruntime. RootWIP giữ, published riêng.
 M1/M2DONE/M3historicalGemma13/16caveat; Aprimary/Bposthoc giữ nguyên.
 Bước tiếp: nhóm reviewreport/cases/citations, thêm bìa, làm slides/rehearsal03/12.
+
+
+### v80 — 02/12/2026: Công bố source, text-only, CI và Word bổ sung
+
+Bổ sung source/CPUtests theo commit riêng, fulltext-only aggregates,48CIs,
+7CPUtables/3figures,2Word tổng hợp và B-focusedpresentationguide. Mới kiểm
+670pass/5private-data skips64.00s, replay5figures vàauditcandidate đạt. Giữ
+raw/ảnh/reviews/privateapprovals/fullIEEEWord, rootWIP và frozeninputs ở máy.
+Aprimary/Bposthoc không đổi; không inference/bootstrap mới trong phiên push.
+[Release và bằng chứng](releases/2026-12-02/README.md).

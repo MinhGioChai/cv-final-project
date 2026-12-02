@@ -1,0 +1,58 @@
+{
+  "at_utc": "2026-12-02T02:29:51.136561+00:00",
+  "scope": "posthoc_text_only_full_2880",
+  "plan_hash": "723b32e799a8ebac456acc1f8a76080bfa5435b189914a9baea36102bca09142",
+  "counts": {
+    "recorded": 2880,
+    "valid": 2880,
+    "invalid": 0,
+    "failed": 0,
+    "missing": 0
+  },
+  "source_sha256": {
+    "results/diagnostics/text_only_v1/full/qwen.jsonl": "e426425dfe2672b74f64e34ad8c1ef9d4a135dbeb1ad7bad86853f70930884e9",
+    "results/diagnostics/text_only_v1/full/qwen.meta.json": "d4f74618c04e17c7413ad9c40130241941a6aea704441879a37466da00af3796",
+    "results/diagnostics/text_only_v1/full/qwen.gpu.json": "49e3c72ac97b264691b008726eda4d02ddfdb52fa310708222dad5521d2677b4",
+    "results/diagnostics/text_only_v1/full/qwen.summary.json": "d6be0f1560acbfa8ea3e4b1f0d32b1637db586520dd16a55e3621581c8e48976",
+    "results/diagnostics/text_only_v1/full/gemma.jsonl": "a4f0ea073ea63767c913be2d22eb4a416d652b50167c1909cce75bbefe5d7439",
+    "results/diagnostics/text_only_v1/full/gemma.meta.json": "f106ed4add823af0fc95db0a2b5961f62930726186e18222ebc65547a461bd8b",
+    "results/diagnostics/text_only_v1/full/gemma.gpu.json": "49e3c72ac97b264691b008726eda4d02ddfdb52fa310708222dad5521d2677b4",
+    "results/diagnostics/text_only_v1/full/gemma.summary.json": "d6be0f1560acbfa8ea3e4b1f0d32b1637db586520dd16a55e3621581c8e48976",
+    "results/diagnostics/text_only_v1/analysis/metrics.json": "b5dfeadc248f3a8cfd864d6c98c8ac339c2694fd3fc7417a052fcaccd50dd1d2",
+    "results/diagnostics/text_only_v1/analysis/prompt_repeats.json": "c4a94b0c305fb2eee421f0064272b23f622ef3935a21a6c6e4ba3e88c77b5833",
+    "results/diagnostics/text_only_v1/analysis/transitions.json": "c1a70a82ed8a3fc0f9da8ac3dcf86319620ef4a0eba6254162fee092351d3f08",
+    "results/diagnostics/text_only_v1/analysis/nonlabel_response_inventory.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+  },
+  "protected_unchanged": 950,
+  "smoke_32_unchanged": true,
+  "smoke_excluded": true,
+  "deduplicated": false,
+  "nonlabel_response_cells": 0,
+  "refusal_annotation": "Not human reviewed; nonlabel inventory is not a confirmed refusal count.",
+  "resume_zero_new_calls": [
+    {
+      "model": "qwen",
+      "verified": {
+        "state": "already_complete",
+        "recorded": 1440,
+        "model_calls": 0
+      },
+      "raw_sha256": "e426425dfe2672b74f64e34ad8c1ef9d4a135dbeb1ad7bad86853f70930884e9"
+    },
+    {
+      "model": "gemma",
+      "verified": {
+        "state": "already_complete",
+        "recorded": 1440,
+        "model_calls": 0
+      },
+      "raw_sha256": "a4f0ea073ea63767c913be2d22eb4a416d652b50167c1909cce75bbefe5d7439"
+    }
+  ],
+  "new_bootstrap_runs": 0,
+  "new_model_calls_for_analysis": 0,
+  "total_full_generation_calls": 2880,
+  "technical_stop": null,
+  "Word_v3_unchanged": true,
+  "interpretation": "Descriptive selected-frame modality associations only; repeated prompts are not independent questions; no new CI."
+}

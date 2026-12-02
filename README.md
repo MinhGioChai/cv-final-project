@@ -1,7 +1,18 @@
 # Benchmark VLM Anh Việt
 
-**01/12: Report tiếng Anh theo outline V2 đã viết — 33 trang, 22 trang nội dung chính.**
-Bản đầy đủ giữ local (có ảnh/raw); [nội dung, verification và trạng thái](reports/stage1/v37/completion.md).
+**02/12: Đã bổ sung phân tích text-only và 48 confidence intervals.**
+[Kết quả thật 2.880 cells](reports/stage1/v41/completion.md),
+[CI và phương pháp](reports/stage1/v44/completion.md),
+[CPU subgroups/sensitivity](reports/stage1/v39/index.html).
+Condition B là trọng tâm trình bày, vẫn là post-hoc; A giữ primary frozen.
+[Mạch 15 phút và số liệu B](reports/stage1/v46/completion.md).
+
+**Word bổ sung để nhóm ghép report:**
+[Kết quả text-only, 6 trang](reports/research_summary/EN_VI_VLM_Text_Only_Results_Addendum_v1.docx)
+và [48 CI, 4 trang](reports/research_summary/EN_VI_VLM_Text_Only_CI_Report_v1.docx).
+Hai file chỉ chứa kết quả tổng hợp. Bản IEEE v3 đầy đủ có ảnh/raw vẫn được
+chia sẻ riêng; ba Word local chưa được ghép thành một manuscript cuối.
+[Cách tái lập và phạm vi bản công bố](reports/releases/2026-12-02/README.md).
 Codex handoff đã gỡ khỏi cây Git hiện tại, bản sao giữ trên máy.
 
 Zero-shot paired EN–VI evaluation của Qwen2.5-VL-3B-Instruct và Gemma 3 4B IT:
@@ -19,6 +30,9 @@ hiệu năng và độ nhất quán. Không training/fine-tuning.
   Chữ B trong preprocessing khác ConditionB về prompt/budget.
 - 24 paired image-cluster CI95%,5.000resamples/seed42, hướng VI−EN.
   Pointwise, chưa multiplicity adjustment/equivalence test; chưa B−A/model-effect CIs.
+- Full text-only:2.880/2.880valid,0failed/missing, không gộp32smoke. Thêm48CIs
+  theo source-image clusters; chỉ bốn I_BA có Bonferroni98.75% bounds.
+  Không suy CI chứa0 thành equivalence hoặc kết luận cơ chế vision encoder.
 - M1/M2 DONE. M3 giữ caveat lịch sử: Gemma baseline smoke13/16valid;
   không đánh pass hồi tố dù đã nhận đủ main outputs. RQ3/RQ4 chưa triển khai.
 
@@ -39,7 +53,7 @@ Bản đầy đủ và casebook21mẫu/168outputs được chia sẻ riêng tron
 
 ```powershell
 python -m venv .venv
-.venv/Scripts/python.exe -m pip install -e ".[dev]" -r requirements-report.txt
+.venv/Scripts/python.exe -m pip install -e ".[dev,analysis]" -r requirements-report.txt
 .venv/Scripts/python.exe scripts/render_public_figures.py --output exports/public_figures_replay_v1
 .venv/Scripts/python.exe -m pytest -q
 ```

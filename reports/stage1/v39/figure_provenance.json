@@ -1,0 +1,23 @@
+{
+  "source": "results\\analysis\\extensions_v1",
+  "new_model_calls": 0,
+  "new_bootstrap_runs": 0,
+  "files": {
+    "reports/stage1/v39/tables/binary.csv": "4cf72d8fc74c10f9ca9fbc1912ed49660b66c3cf2a30fec0279121422e63fda7",
+    "reports/stage1/v39/tables/constants.csv": "a0a54a9cb602ec21051bfa5ef173f3a01659c899d28c7b0041445ae5f4a47737",
+    "reports/stage1/v39/tables/qwen_person_sensitivity.csv": "6810e698a3f84ff2aa68441039dc283bc315c4df6ad3e117a7f33a17f4e0b3bc",
+    "reports/stage1/v39/tables/repope_paired.csv": "552ba0961c80b9010e145a0d65b196da4fa82a3107407ddb1d12dde26ddc54c9",
+    "reports/stage1/v39/tables/repope_subgroups.csv": "4e309e89ccbb03a0daaaf3355a719173b9679703a93fddeb12135dbb7fb4f963",
+    "reports/stage1/v39/tables/tally117_complexity.csv": "54470bfe1997011c401e0620d508373d667d4d22e6d7dc4472a4a3d93195e976",
+    "reports/stage1/v39/tables/tally_coverage.csv": "10aadea86a82f77566fc81427c00b31fbe28a300645c9f9f52b7ef166e1014a3",
+    "reports/stage1/v39/figures/binary_J.pdf": "40983ae617c5f23b1346a87dec8ed074163827e8f009cf1167f2bf9fb3499578",
+    "reports/stage1/v39/figures/binary_J.png": "e2ca996b3b3013278f2946eb0277657d69d6574ba620bcd323a42a3c37d3e627",
+    "reports/stage1/v39/figures/binary_J.svg": "e7727ec693452ffc3694ac1e8bcc7b51c7e3807c643456c5a9470523a460392f",
+    "reports/stage1/v39/figures/qwen_person_sensitivity.pdf": "080ef961b124f302556a444c8de1bbbabb1543ea8cc3d0b46040f9c8c65fca90",
+    "reports/stage1/v39/figures/qwen_person_sensitivity.png": "db246b6a648ec1e8014e861963bab6916e882dfb5981f9b075f2f246c4ac1c97",
+    "reports/stage1/v39/figures/qwen_person_sensitivity.svg": "1bdb5ec510d863d296cd6c7ea39199e8acd27c1c9c34b3324e972d3631847d43",
+    "reports/stage1/v39/figures/tally117_complexity.pdf": "7b86be930d3d5754be11ef0fed1fa5fe89d191aa1c59a7bd1ddf1e6089a0a8f4",
+    "reports/stage1/v39/figures/tally117_complexity.png": "75e7eeba9e63a0eabd7cee1b18462566437421c2614a7681b4cd0390647724fd",
+    "reports/stage1/v39/figures/tally117_complexity.svg": "53ae073738caca6ddee270423c633497c646dc9b50df49ede29f22a4f6f9ebc9"
+  }
+}

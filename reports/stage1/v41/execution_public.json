@@ -1,0 +1,29 @@
+{
+  "scope": "Actual completed full text-only execution; sanitized public receipt",
+  "source_receipt_sha256": "472099e7f3ed25a15e5c6629456e01bcd0b75d61df7c9439d08df6eb03246f74",
+  "source_verification_sha256": "d7d90523ade14026a023e17f8fa3825a6c9877e4339d66f721d4c6e8d8a07c99",
+  "actual_model_generation_calls": 2880,
+  "valid": 2880,
+  "invalid": 0,
+  "failed": 0,
+  "missing": 0,
+  "separate_smoke_cells": 32,
+  "new_calls_for_this_publication": 0,
+  "command_shape": "python -u scripts/run_text_only_diagnostic.py run --model <qwen|gemma> --phase full --execute --authorization <actual-private-receipt>",
+  "invocation_top_level_fields": [
+    "started_at_utc",
+    "scope",
+    "expected_cells",
+    "warmup_cells",
+    "smoke_included",
+    "launcher_sha256",
+    "environment_overrides",
+    "models",
+    "state",
+    "sleep_guard_active",
+    "analysis_exit_code",
+    "ended_at_utc",
+    "sleep_guard_released"
+  ],
+  "note": "Original approval/absolute paths/logs stay private; source fingerprints and aggregate results are public. Publishing this receipt is not approval for new GPU execution."
+}

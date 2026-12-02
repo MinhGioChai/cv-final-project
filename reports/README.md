@@ -1,5 +1,10 @@
 # Mục lục báo cáo và bằng chứng
 
+**Release02/12:** [kết quả mới và cách tái lập](releases/2026-12-02/README.md),
+[text-only2.880cells](stage1/v41/completion.md), [48CI](stage1/v44/completion.md),
+[Word kết quả6trang](research_summary/EN_VI_VLM_Text_Only_Results_Addendum_v1.docx),
+[Word CI4trang](research_summary/EN_VI_VLM_Text_Only_CI_Report_v1.docx).
+
 **Release30/11:** [Wordpublic27trang](research_summary/Tong_hop_nghien_cuu_VLM_EN_VI_public_v1.docx), [5figures/6CSV](stage1/v34/v2/index.html), [Results/Discussion](stage1/v34/RESULTS_AND_DISCUSSION.md), [reproductionguide](../docs/research/PUBLIC_ANALYSIS_RELEASE_V1.md). Các mốc bên dưới giữ trạng thái lịch sử; xem completion cho trạng thái mới.
 
 | Cần xem | File hoặc thư mục |

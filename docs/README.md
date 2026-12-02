@@ -5,6 +5,8 @@ Mục lục này dành cho lúc cần chi tiết; completion ghi trạng thái s
 
 | Nội dung | Tài liệu |
 |---|---|
+| Cập nhật02/12: text-only, CI và Word bổ sung | [Release và lệnh tái lập](../reports/releases/2026-12-02/README.md) |
+| B làm trọng tâm trình bày, giữ A primary/B post-hoc | [Mạch15phút và số liệu đã kiểm](../reports/stage1/v46/completion.md) |
 | Research report tiếng Anh theo outline V2 (bản đầy đủ local) | [Nội dung/verification 33trang](../reports/stage1/v37/completion.md) |
 | Yêu cầu hiện hành | [Protocol V3 và scope](research/RESEARCH_PROTOCOL_V3.md) |
 | Thiết kế/metrics/gates nghiên cứu | [Research Protocol](research/RESEARCH_PROTOCOL_V3.md) |

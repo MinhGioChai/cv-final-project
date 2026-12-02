@@ -1,0 +1,27 @@
+{
+  "new_model_calls": 0,
+  "comparisons": 48,
+  "adjusted_I_BA_comparisons": 4,
+  "all_preexisting_44_point_estimates_match": true,
+  "all_source_hashes_unchanged": true,
+  "source_hashes_verified": 34,
+  "paired_rows": 1440,
+  "four_way_observations": 5760,
+  "all_resamples_defined": true,
+  "output": "results/analysis/text_only_ci_v1",
+  "ci_json_sha256": "61b69207cb90d8f45e0d37b1807b270cac03ccf88e1647a6ab8fa5b1a6b17bc2",
+  "ci_csv_sha256": "c9091e860b253f2304adf6f36244acafbf8b5376d2fcdeca71f5e89b78633bbc",
+  "independent_frozen_accuracy_CI_matches_all_four_groups": true,
+  "direct_confusion_I_BA_draw_checks": 80,
+  "all_48_CI_quantiles_recomputed_from_saved_draws": true,
+  "original_24_CI_json_csv_hashes_match": true,
+  "tests": {
+    "tests": 44,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "independent_verifier_note": "Replays the existing scalar accuracy method for validation only; adds no new interval family or GPU calls.",
+  "verifier_sha256": "df581cdc175a32e234ba064e7f3bdaf49da34db29122f9e1dd1e53587916f793",
+  "overwrite_guard_refused_without_artifact_changes": true
+}

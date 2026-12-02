@@ -1,0 +1,5 @@
+﻿model,dataset,expected_pairs,jointly_valid_four_way,common_positive_valid,common_negative_valid,I_BA_pp,I_accuracy_all_expected_pp,text_disagreements,text_jointly_valid,text_EN_correct_VI_wrong,text_EN_wrong_VI_correct
+qwen,repope,600,600,294,306,-10.230758970254772,-10.000000000000009,23,600,7,16
+qwen,vsr,120,120,60,60,-11.666666666666659,-11.666666666666675,28,120,11,17
+gemma,repope,600,600,294,306,-2.94117647058823,-3.000000000000008,61,600,26,35
+gemma,vsr,120,120,60,60,-6.666666666666665,-6.666666666666665,26,120,14,12

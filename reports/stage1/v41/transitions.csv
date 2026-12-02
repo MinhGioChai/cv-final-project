@@ -1,0 +1,9 @@
+﻿model,dataset,language,expected,jointly_valid,parsed_flips,image_correct_text_wrong,image_wrong_text_correct
+qwen,repope,en,600,600,259,248,11
+qwen,repope,vi,600,600,217,197,20
+qwen,vsr,en,120,120,49,41,8
+qwen,vsr,vi,120,120,45,32,13
+gemma,repope,en,600,600,333,320,13
+gemma,repope,vi,600,600,327,308,19
+gemma,vsr,en,120,120,20,14,6
+gemma,vsr,vi,120,120,32,16,16
