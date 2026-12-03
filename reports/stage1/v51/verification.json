@@ -1,0 +1,15 @@
+{
+  "output": "exports/Danh_sach_17_anh_va_QA_thay_doi_v2.docx",
+  "sha256": "f657e2921c3caec82b87c87e6a57f65bf2470169c8a22acf5bac61918e5c93af",
+  "pages": 26,
+  "original_images": 17,
+  "original_18_tables_unchanged": true,
+  "exact_prompt_templates": 16,
+  "FAQ": 10,
+  "actual_saved_prompts_checked": 10880,
+  "all_26_final_pages_visually_inspected": true,
+  "source_v1_manifests_raw_configs_images_unchanged": true,
+  "new_model_calls": 0,
+  "new_bootstrap_runs": 0,
+  "publication_authorization": "Latest user explicitly requested pushing the illustrated17image Word with A/B additions; narrow exception for this DOCX only."
+}

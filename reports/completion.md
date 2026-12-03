@@ -1,12 +1,27 @@
 # Completion — trạng thái và context hiện tại
 
-**v81 · 02/12/2026 (Asia/Saigon).** Latest:
-[Gói raw results nội bộ đúng danh sách của teammate](stage1/v48/completion.md).
+**v84 · 03/12/2026 (Asia/Saigon).** Latest:
+[Report thay đổi và prompts A–B](stage1/v51/completion.md).
 Scope/gates: [Protocol V3](../docs/research/RESEARCH_PROTOCOL_V3.md),
 [Implementation Plan V3](../docs/research/IMPLEMENTATION_PLAN_V3.md).
 Các mốc cũ trong protocol/plan/stage reports là lịch sử; trạng thái mới ở đây.
 Codex handoff giữ local-only; không cần trong public clone. Historyv1–v21 ở
 completion_history.md; toàn journal công khai trước phiên này giữ nguyên bytes.
+
+
+
+## Report thay đổi v2 — yêu cầu công bố03/12
+
+Đã bổ sung Wordv2 có26trang/17ảnh/27bảng: giữ17case annotation cũ, thêm16exact
+prompttemplates A/B/ENVI cho4tasks, change matrix, preprocessing/parser/text-only/
+CI và10FAQ. Đã so10.880savedrenderedprompts với YAML, giữraw/config/GT nguyênSHA.
+Wordv2 SHA f657e292…; v1 giữlocal khôngghiđè. Kiểm đủ26trang render cuối,
+17imagehash và18bảng cũ;6targetedtests pass0.42s, không GPU/bootstrap mới.
+Theo yêu cầu mới, chỉ Word17ảnh này được phép publish vào reports/research_summary/;
+rawJSONL/privateZIP vẫn local. Đây là ngoại lệ hẹp, không publicbulk datasetphotos.
+AGENTS.md(đúng tên tracked) được gỡ khỏi Git index, filelocal vàbackup vẫn giữ;
+ignore cảAGENT.md/AGENTS.md, không rewritehistory/pinned runtime. Commit dùng
+đúng subject “thêm phần report đã thay đổi”. [Chi tiết](stage1/v51/completion.md).
 
 
 ## Results handoff theo danh sách mới
@@ -943,3 +958,12 @@ biệt8.880scored/16replication. Extract/verifier52SHA đạt;6targetedtests pas
 0.41s, CLIhelp/ignorechecks đạt. Không inference/bootstrap/sourceoverwrite.
 Public chỉ bổ sung helper/docs/receipt và288Qwenobjectaggregate rows; không
 push raw,ZIP,ảnh hoặcweights. [Biên bản](stage1/v48/completion.md).
+
+
+### v84 — 03/12/2026: Thêm report đã thay đổi và gỡ agent-file khỏi repo
+
+Tạo Wordv2 26trang,17ảnh,16prompttemplatesA/B và10FAQ; kiểm10.880prompts,
+sourcehashes và đủ26trang render.6targetedtests pass0.42s; không inference/
+bootstrap/QA mới. Theo explicituserrequest chỉ Word này được publish với ảnh;
+raw/ZIP cònprivate. AGENTS gỡGit giữlocalbackup+ignore, không rewritehistory.
+Commit subject theo yêu cầu: thêm phần report đã thay đổi. [V51](stage1/v51/completion.md).

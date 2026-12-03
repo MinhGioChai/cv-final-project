@@ -1,5 +1,11 @@
 # Benchmark VLM Anh Việt
 
+**03/12 — Report thay đổi và prompt A–B:**
+[Word26trang, đủ17ảnh](reports/research_summary/Danh_sach_17_anh_va_QA_thay_doi_v2.docx),
+[exact templates và ghi chú phương pháp](docs/research/REPORT_CHANGES_V2.md).
+Word này được công bố theo yêu cầu cụ thể của nhóm; rawJSONL/ZIP kết quả vẫn
+giữ nội bộ. File AGENTS.md được gỡ khỏi Git, bản local được giữ lại.
+
 **Cần raw results để phân tích?** Nhận ZIP nội bộ theo
 [hướng dẫn results handoff](docs/research/RESULTS_HANDOFF_V1.md).
 Các JSONL không được push lên GitHub public. Bổ sung
@@ -52,7 +58,8 @@ hiệu năng và độ nhất quán. Không training/fine-tuning.
 3. [Results và Discussion](reports/stage1/v34/RESULTS_AND_DISCUSSION.md).
 4. [Hướng dẫn tái lập và public/private inputs](docs/research/PUBLIC_ANALYSIS_RELEASE_V1.md).
 
-Word public không nhúng ảnh dataset hoặc các đoạn raw answer theo mẫu.
+Word tổng hợp public v1 ở trên không nhúng ảnh dataset hoặc raw answer theo mẫu;
+Word minh họa17ảnh ngày03/12 là ngoại lệ được nhóm yêu cầu công bố riêng.
 Bản đầy đủ và casebook21mẫu/168outputs được chia sẻ riêng trong nhóm.
 
 ## Tái tạo biểu đồ không cần GPU hoặc dữ liệu riêng tư
